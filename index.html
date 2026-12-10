@@ -1246,6 +1246,101 @@
             font-size: 0.88rem;
         }
 
+        /* Плавающая кнопка быстрой связи */
+        .float-contact-widget {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 2500;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .float-contact-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 14px;
+            background: rgba(14, 14, 17, 0.95);
+            border: 1px solid var(--gold-border);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            transform: translateY(10px) scale(0.96);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            min-width: 215px;
+        }
+
+        .float-contact-widget.open .float-contact-menu {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .float-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--sans);
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .float-contact-item:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold-border);
+            color: var(--gold-bright);
+            transform: translateX(-2px);
+        }
+
+        .float-contact-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        .float-contact-btn {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+            color: #080808;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.35);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .float-contact-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65), 0 0 26px rgba(212, 175, 55, 0.5);
+        }
+
+        .float-contact-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+        }
+
         /* Светлая тема */
         body.light-theme {
             --dark-bg: #f4f4f7;
@@ -1355,6 +1450,21 @@
 
         body.light-theme .case-zrr-item {
             background: rgba(20, 20, 24, 0.03);
+        }
+
+        body.light-theme .float-contact-menu {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(184, 140, 20, 0.38);
+            box-shadow: 0 16px 36px rgba(20, 20, 24, 0.14);
+        }
+
+        body.light-theme .float-contact-item {
+            color: #141418;
+        }
+
+        body.light-theme .float-contact-item:hover {
+            background: rgba(184, 140, 20, 0.12);
+            color: #8a6506;
         }
 
         body.light-theme footer {
@@ -1468,6 +1578,14 @@
             .header-right .btn-outline {
                 padding: 9px 14px;
                 font-size: 0.72rem;
+            }
+            .float-contact-widget {
+                right: 16px;
+                bottom: 16px;
+            }
+            .float-contact-btn {
+                width: 52px;
+                height: 52px;
             }
         }
     </style>
@@ -2122,6 +2240,29 @@
         </div>
     </footer>
 
+    <!-- Плавающая кнопка быстрой связи -->
+    <div class="float-contact-widget" id="floatContactWidget">
+        <div class="float-contact-menu" id="floatContactMenu" role="menu">
+            <a href="https://t.me/Kirill1098" target="_blank" class="float-contact-item" role="menuitem">
+                <span class="float-contact-icon">✈</span>
+                <span>Telegram (@Kirill1098)</span>
+            </a>
+            <a href="https://www.instagram.com/kirilltkachevv" target="_blank" class="float-contact-item" role="menuitem">
+                <span class="float-contact-icon">◎</span>
+                <span>Instagram</span>
+            </a>
+            <a href="mailto:kirill.tkachyov.98@yandex.ru" class="float-contact-item" role="menuitem">
+                <span class="float-contact-icon">✉</span>
+                <span>Email</span>
+            </a>
+        </div>
+        <button type="button" class="float-contact-btn" id="floatContactBtn" aria-label="Открыть меню связи" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm4 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+            </svg>
+        </button>
+    </div>
+
     <script>
         // 1. Живой фон с летающими фрагментами кода и реакцией на скролл/курсор
         const canvas = document.getElementById('code-canvas');
@@ -2493,6 +2634,32 @@
 
             themeToggle.addEventListener('change', () => {
                 applyTheme(themeToggle.checked);
+            });
+        }
+
+        // 11. Плавающая кнопка быстрой связи в правом нижнем углу
+        const floatWidget = document.getElementById('floatContactWidget');
+        const floatBtn = document.getElementById('floatContactBtn');
+
+        if (floatWidget && floatBtn) {
+            floatBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = floatWidget.classList.toggle('open');
+                floatBtn.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!floatWidget.contains(e.target)) {
+                    floatWidget.classList.remove('open');
+                    floatBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && floatWidget.classList.contains('open')) {
+                    floatWidget.classList.remove('open');
+                    floatBtn.setAttribute('aria-expanded', 'false');
+                }
             });
         }
     </script>
