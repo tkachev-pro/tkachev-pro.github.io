@@ -931,14 +931,15 @@
         .project-actions {
             margin-top: auto;
             display: flex;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .project-actions .btn-outline,
         .project-actions .btn-gold {
-            flex: 1;
-            padding: 10px 14px;
-            font-size: 0.74rem;
+            flex: 1 1 auto;
+            padding: 9px 12px;
+            font-size: 0.72rem;
         }
 
         /* Модальное окно просмотра кейса */
@@ -987,7 +988,7 @@
 
         .case-modal-img {
             width: 100%;
-            max-height: 440px;
+            max-height: 400px;
             object-fit: contain;
             background: #09090b;
             border-radius: 10px;
@@ -1005,7 +1006,36 @@
         .case-modal-desc {
             color: var(--text-gray);
             font-size: 0.94rem;
+            margin-bottom: 18px;
+        }
+
+        .case-zrr-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
             margin-bottom: 22px;
+        }
+
+        .case-zrr-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--gold-border);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .case-zrr-label {
+            display: block;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .case-zrr-item p {
+            font-size: 0.84rem;
+            color: var(--text-main);
+            line-height: 1.5;
         }
 
         .case-modal-footer {
@@ -1127,6 +1157,12 @@
             border-radius: 8px;
             margin-bottom: 18px;
             line-height: 1.5;
+        }
+
+        .brief-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         /* Отзывы и FAQ */
@@ -1317,6 +1353,10 @@
             color: #141418;
         }
 
+        body.light-theme .case-zrr-item {
+            background: rgba(20, 20, 24, 0.03);
+        }
+
         body.light-theme footer {
             background: rgba(235, 235, 240, 0.92);
             border-top: 1px solid rgba(20, 20, 24, 0.08);
@@ -1334,8 +1374,37 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 16px;
+            gap: 14px;
             margin: 28px 0;
+        }
+
+        .quick-copy-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .copy-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--gold-border);
+            color: var(--text-main);
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .copy-contact-btn:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold);
+            color: var(--gold-bright);
         }
 
         .copyright {
@@ -1360,7 +1429,8 @@
         @media (max-width: 992px) {
             .hero-grid,
             .brief-grid,
-            .about-card {
+            .about-card,
+            .case-zrr-grid {
                 grid-template-columns: 1fr;
             }
             .about-photo-box {
@@ -1655,7 +1725,7 @@
             <div class="section-head reveal">
                 <span class="section-tag">// 02. ПОРТФОЛИО</span>
                 <h2>Избранные проекты</h2>
-                <p>Реальные кейсы в веб-разработке, корпоративной айдентике и печатном дизайне. Нажмите на макет, чтобы рассмотреть крупно.</p>
+                <p>Реальные кейсы в веб-разработке, корпоративной айдентике и печатном дизайне. Нажмите «Смотреть кейс» для разбора.</p>
             </div>
 
             <div class="portfolio-filters reveal">
@@ -1667,7 +1737,10 @@
 
             <div class="portfolio-grid" id="portfolioGrid">
                 <!-- Web -->
-                <div class="project-card reveal" data-category="web">
+                <div class="project-card reveal" data-category="web"
+                     data-task="Запустить сайт для компании натяжных потолков с быстрой отправкой заявок и базовым SEO."
+                     data-solution="Собрал адаптивный тёмный интерфейс, структурировал сценарии заявок и подготовил SEO-основу."
+                     data-result="Готовый продающий сайт с понятной навигацией и быстрым выходом в контакт с клиентом.">
                     <div class="project-thumb" data-modal-img="avm_web.png" data-modal-title="AVM Systems" data-modal-desc="Сайт и система приёма заявок для компании натяжных потолков. Премиальный тёмный UI, адаптив и базовая SEO-оптимизация." data-modal-url="https://avm-ceiling-systems-krd.netlify.app" data-modal-cta="Смотреть сайт">
                         <span class="project-badge">WEB // PROD</span>
                         <img src="avm_web.png" alt="AVM Systems">
@@ -1681,12 +1754,16 @@
                             <span>SEO</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://avm-ceiling-systems-krd.netlify.app" target="_blank" class="btn-outline">Смотреть сайт</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="web">
+                <div class="project-card reveal" data-category="web"
+                     data-task="Удобно представить продукцию пасеки и упростить оформление заказа покупателями."
+                     data-solution="Спроектировал каталог с акцентом на натуральность и быстрый путь от выбора товара до заявки."
+                     data-result="Аккуратная витрина с адаптивной сеткой под любые экраны и прозрачной подачей ассортимента.">
                     <div class="project-thumb" data-modal-img="azov_bee_web.png" data-modal-title="Azov Bee II" data-modal-desc="Платформа для реализации натурального мёда собственной пасеки. Удобная витрина товаров и быстрый заказ." data-modal-url="https://azov-bee-ii.github.io" data-modal-cta="Смотреть сайт">
                         <span class="project-badge">WEB // E-COM</span>
                         <img src="azov_bee_web.png" alt="Azov Bee II">
@@ -1700,12 +1777,16 @@
                             <span>Адаптив</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://azov-bee-ii.github.io" target="_blank" class="btn-outline">Смотреть сайт</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="web">
+                <div class="project-card reveal" data-category="web"
+                     data-task="Передать атмосферу отдыха у моря и направить гостей к бронированию."
+                     data-solution="Создал атмосферный лендинг с чёткой иерархией блоков и точками захвата заявок."
+                     data-result="Цельная презентация объекта отдыха, работающая на доверие и прямые обращения.">
                     <div class="project-thumb" data-modal-img="logo_almiri.png" data-modal-title="ALMIRI" data-modal-desc="Платформа для бронирования премиального отдыха у Азовского моря. Атмосферная подача и фокус на заявки." data-modal-url="https://dom-almiri.github.io" data-modal-cta="Смотреть сайт">
                         <span class="project-badge">WEB // BOOKING</span>
                         <img src="logo_almiri.png" alt="ALMIRI">
@@ -1719,12 +1800,16 @@
                             <span>Дизайн</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://dom-almiri.github.io" target="_blank" class="btn-outline">Смотреть сайт</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="web">
+                <div class="project-card reveal" data-category="web"
+                     data-task="Объединить тренировки, планы питания и трекинг прогресса в удобном веб-приложении."
+                     data-solution="Продумал структуру программ, логику отслеживания результатов и адаптивный интерфейс."
+                     data-result="Рабочее веб-приложение с готовыми сценариями занятий и контроля прогресса.">
                     <div class="project-thumb" data-modal-img="фит.png" data-modal-title="Фит+" data-modal-desc="Веб- и мобильное фитнес-приложение со структурированными программами тренировок, планами питания и отслеживанием прогресса." data-modal-url="https://fit-plus-mauve.vercel.app/" data-modal-cta="Открыть приложение">
                         <span class="project-badge">APP // FITNESS</span>
                         <img src="фит.png" alt="Фит+">
@@ -1738,13 +1823,17 @@
                             <span>Прогресс</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://fit-plus-mauve.vercel.app/" target="_blank" class="btn-outline">Открыть приложение</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Визитки -->
-                <div class="project-card reveal" data-category="cards">
+                <div class="project-card reveal" data-category="cards"
+                     data-task="Создать статусную визитку, подчёркивающую премиальный уровень компании."
+                     data-solution="Разработал строгую композицию на тёмном фоне с контрастными золотыми акцентами под печать/тиснение."
+                     data-result="Запоминающийся носитель бренда для личных встреч и переговоров.">
                     <div class="project-thumb" data-modal-img="vizitka_avm_dark.png" data-modal-title="AVM Premium Card" data-modal-desc="Статусный дизайн визитных карточек на глубоком тёмном фоне с акцентом под золотое тиснение." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Заказать в Telegram">
                         <span class="project-badge">PRINT // VIP</span>
                         <img src="vizitka_avm_dark.png" alt="Визитка AVM">
@@ -1757,12 +1846,16 @@
                             <span>Премиум</span>
                         </div>
                         <div class="project-actions">
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Заказать похожий дизайн</a>
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Заказать дизайн</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="cards">
+                <div class="project-card reveal" data-category="cards"
+                     data-task="Оформить визитку для магазина мёда в тёплой и естественной подаче."
+                     data-solution="Подобрал природную палитру, аккуратную типографику и читаемую структуру контактов."
+                     data-result="Готовый макет визитки, поддерживающий образ натурального продукта.">
                     <div class="project-thumb" data-modal-img="vizitka_bee.png" data-modal-title="Bee Shop Card" data-modal-desc="Тёплый, органический дизайн визиток для магазина натурального мёда с акцентом на доверие и натуральность." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Заказать в Telegram">
                         <span class="project-badge">PRINT // BRAND</span>
                         <img src="vizitka_bee.png" alt="Визитка Bee Shop">
@@ -1775,13 +1868,17 @@
                             <span>Печать</span>
                         </div>
                         <div class="project-actions">
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Заказать похожий дизайн</a>
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Заказать дизайн</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Логотипы -->
-                <div class="project-card reveal" data-category="logos">
+                <div class="project-card reveal" data-category="logos"
+                     data-task="Сформировать узнаваемый знак и визуальный стиль для курортного проекта."
+                     data-solution="Разработал лаконичную айдентику с морским характером и аккуратной геометрией."
+                     data-result="Единый визуальный стиль, который легко масштабируется на сайт и носители.">
                     <div class="project-thumb" data-modal-img="logo_almiri.png" data-modal-title="Almiri Identity" data-modal-desc="Логотип и визуальная айдентика для гостиничного бизнеса в эстетике морского премиума." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Обсудить в Telegram">
                         <span class="project-badge">LOGO // IDENTITY</span>
                         <img src="logo_almiri.png" alt="Logo Almiri">
@@ -1794,12 +1891,16 @@
                             <span>HoReCa</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить логотип</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="logos">
+                <div class="project-card reveal" data-category="logos"
+                     data-task="Создать дружелюбный и запоминающийся логотип-персонаж для бренда мёда."
+                     data-solution="Отрисовал характерный символ с читаемыми формами, который хорошо смотрится в мелком масштабе."
+                     data-result="Уникальный фирменный знак для упаковки, соцсетей и рекламных материалов.">
                     <div class="project-thumb" data-modal-img="logo_bee_shop.png" data-modal-title="Пчелиная Лавка" data-modal-desc="Иллюстративный фирменный знак с уникальным персонажем для бренда продуктов пчеловодства." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Обсудить в Telegram">
                         <span class="project-badge">LOGO // MASCOT</span>
                         <img src="logo_bee_shop.png" alt="Logo Bee Shop">
@@ -1812,12 +1913,16 @@
                             <span>Упаковка</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить логотип</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="logos">
+                <div class="project-card reveal" data-category="logos"
+                     data-task="Сделать строгий инженерный логотип без лишних декоративных элементов."
+                     data-solution="Построил знак на чёткой геометрии и сбалансированных пропорциях."
+                     data-result="Чистый технический логотип, подчёркивающий надёжность и точность.">
                     <div class="project-thumb" data-modal-img="logo_avm_clean.png" data-modal-title="AVM Branding" data-modal-desc="Строгий технический стиль, геометрия и чистота линий для инженерно-строительной компании." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Обсудить в Telegram">
                         <span class="project-badge">LOGO // TECH</span>
                         <img src="logo_avm_clean.png" alt="Logo AVM">
@@ -1830,6 +1935,7 @@
                             <span>Брендбук</span>
                         </div>
                         <div class="project-actions">
+                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
                             <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить логотип</a>
                         </div>
                     </div>
@@ -1845,6 +1951,20 @@
             <img src="" alt="" class="case-modal-img" id="caseModalImg">
             <h3 class="case-modal-title" id="caseModalTitle"></h3>
             <p class="case-modal-desc" id="caseModalDesc"></p>
+            <div class="case-zrr-grid">
+                <div class="case-zrr-item">
+                    <span class="case-zrr-label">// Задача</span>
+                    <p id="caseModalTask"></p>
+                </div>
+                <div class="case-zrr-item">
+                    <span class="case-zrr-label">// Решение</span>
+                    <p id="caseModalSolution"></p>
+                </div>
+                <div class="case-zrr-item">
+                    <span class="case-zrr-label">// Результат</span>
+                    <p id="caseModalResult"></p>
+                </div>
+            </div>
             <div class="case-modal-footer">
                 <a href="#" target="_blank" class="btn-gold" id="caseModalPrimaryLink">Открыть</a>
                 <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Написать в Telegram</a>
@@ -1932,9 +2052,14 @@
                         <div class="brief-preview-text" id="briefPreview">
                             Здравствуйте, Кирилл! Интересует: Разработка сайта под ключ. Срок запуска: В ближайшие дни. Хочу обсудить задачу и оценку.
                         </div>
-                        <a href="https://t.me/Kirill1098" target="_blank" id="sendBriefBtn" class="btn-gold" style="width: 100%;">
-                            Отправить в Telegram
-                        </a>
+                        <div class="brief-actions">
+                            <a href="https://t.me/Kirill1098" target="_blank" id="sendBriefBtn" class="btn-gold" style="width: 100%;">
+                                Отправить в Telegram
+                            </a>
+                            <button type="button" id="copyBriefBtn" class="btn-outline" style="width: 100%;">
+                                Скопировать текст
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1988,6 +2113,10 @@
                 <a href="https://t.me/Kirill1098" target="_blank" class="btn-gold">Telegram: @Kirill1098</a>
                 <a href="https://www.instagram.com/kirilltkachevv" target="_blank" class="btn-outline">Instagram</a>
                 <a href="mailto:kirill.tkachyov.98@yandex.ru" class="btn-outline">Email</a>
+            </div>
+            <div class="quick-copy-row">
+                <button type="button" class="copy-contact-btn" data-copy="@Kirill1098">Копировать @Kirill1098</button>
+                <button type="button" class="copy-contact-btn" data-copy="kirill.tkachyov.98@yandex.ru">Копировать Email</button>
             </div>
             <div class="copyright">© 2026 TKACHEV.PRO — Кирилл Ткачев. Все права защищены.</div>
         </div>
@@ -2200,24 +2329,44 @@
             });
         });
 
-        // 7. Модальное окно просмотра макетов и кейсов крупно
+        // 7. Модальное окно просмотра макетов и кейсов (Задача -> Решение -> Результат)
         const caseModal = document.getElementById('caseModal');
         const caseModalImg = document.getElementById('caseModalImg');
         const caseModalTitle = document.getElementById('caseModalTitle');
         const caseModalDesc = document.getElementById('caseModalDesc');
+        const caseModalTask = document.getElementById('caseModalTask');
+        const caseModalSolution = document.getElementById('caseModalSolution');
+        const caseModalResult = document.getElementById('caseModalResult');
         const caseModalPrimaryLink = document.getElementById('caseModalPrimaryLink');
         const caseModalClose = document.getElementById('caseModalClose');
 
+        function openCaseFromCard(card) {
+            const thumb = card.querySelector('.project-thumb');
+            if (!thumb) return;
+            caseModalImg.src = thumb.dataset.modalImg || '';
+            caseModalImg.alt = thumb.dataset.modalTitle || '';
+            caseModalTitle.textContent = thumb.dataset.modalTitle || '';
+            caseModalDesc.textContent = thumb.dataset.modalDesc || '';
+            caseModalTask.textContent = card.dataset.task || 'Проработка пользовательского сценария и структуры.';
+            caseModalSolution.textContent = card.dataset.solution || 'Проектирование интерфейса и логики взаимодействия.';
+            caseModalResult.textContent = card.dataset.result || 'Готовый к запуску и эксплуатации результат.';
+            caseModalPrimaryLink.href = thumb.dataset.modalUrl || 'https://t.me/Kirill1098';
+            caseModalPrimaryLink.textContent = thumb.dataset.modalCta || 'Открыть';
+            caseModal.classList.add('open');
+            caseModal.setAttribute('aria-hidden', 'false');
+        }
+
         document.querySelectorAll('.project-thumb').forEach(thumb => {
             thumb.addEventListener('click', () => {
-                caseModalImg.src = thumb.dataset.modalImg || '';
-                caseModalImg.alt = thumb.dataset.modalTitle || '';
-                caseModalTitle.textContent = thumb.dataset.modalTitle || '';
-                caseModalDesc.textContent = thumb.dataset.modalDesc || '';
-                caseModalPrimaryLink.href = thumb.dataset.modalUrl || 'https://t.me/Kirill1098';
-                caseModalPrimaryLink.textContent = thumb.dataset.modalCta || 'Открыть';
-                caseModal.classList.add('open');
-                caseModal.setAttribute('aria-hidden', 'false');
+                const card = thumb.closest('.project-card');
+                if (card) openCaseFromCard(card);
+            });
+        });
+
+        document.querySelectorAll('.open-case-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.project-card');
+                if (card) openCaseFromCard(card);
             });
         });
 
@@ -2234,11 +2383,32 @@
             if (e.key === 'Escape' && caseModal.classList.contains('open')) closeCaseModal();
         });
 
-        // 8. Конструктор заявки в Telegram
+        // 8. Конструктор заявки в Telegram + кнопка «Скопировать текст»
         const serviceChips = document.querySelectorAll('#briefServices .chip-btn');
         const timelineChips = document.querySelectorAll('#briefTimeline .chip-btn');
         const previewEl = document.getElementById('briefPreview');
         const sendBtn = document.getElementById('sendBriefBtn');
+        const copyBriefBtn = document.getElementById('copyBriefBtn');
+
+        function copyTextToClipboard(text, onDone) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+            } else {
+                fallbackCopy(text, onDone);
+            }
+        }
+
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            if (onDone) onDone();
+        }
 
         function updateBrief() {
             const selectedServices = Array.from(serviceChips)
@@ -2270,9 +2440,36 @@
             });
         });
 
+        if (copyBriefBtn && previewEl) {
+            copyBriefBtn.addEventListener('click', () => {
+                copyTextToClipboard(previewEl.textContent.trim(), () => {
+                    const prevLabel = copyBriefBtn.textContent;
+                    copyBriefBtn.textContent = 'Скопировано!';
+                    setTimeout(() => {
+                        copyBriefBtn.textContent = prevLabel;
+                    }, 1600);
+                });
+            });
+        }
+
         updateBrief();
 
-        // 9. Ползунок смены темы (тёмная / светлая) в шапке
+        // 9. Быстрое копирование контактов в футере
+        document.querySelectorAll('.copy-contact-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const value = btn.dataset.copy || '';
+                if (!value) return;
+                copyTextToClipboard(value, () => {
+                    const prev = btn.textContent;
+                    btn.textContent = 'Скопировано: ' + value;
+                    setTimeout(() => {
+                        btn.textContent = prev;
+                    }, 1600);
+                });
+            });
+        });
+
+        // 10. Ползунок смены темы (тёмная / светлая) в шапке
         const themeToggle = document.getElementById('themeToggle');
         const labelDark = document.getElementById('labelDark');
         const labelLight = document.getElementById('labelLight');
