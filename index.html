@@ -122,13 +122,13 @@
             justify-content: space-between;
             align-items: center;
             min-height: 78px;
-            gap: 18px;
+            gap: 16px;
         }
 
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             text-decoration: none;
             flex-shrink: 0;
         }
@@ -154,16 +154,16 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 20px;
         }
 
         nav a {
             color: var(--text-gray);
             text-decoration: none;
             text-transform: uppercase;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 500;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             transition: 0.3s;
             position: relative;
             white-space: nowrap;
@@ -191,8 +191,115 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
             flex-shrink: 0;
+        }
+
+        /* Кнопка смены языка RU / EN */
+        .lang-switch-btn {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-bright);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .lang-switch-btn:hover {
+            background: var(--gold-dim);
+            border-color: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        /* Переключатель темы в стиле референса (без боковых подписей) */
+        .theme-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            width: 66px;
+            height: 36px;
+            cursor: pointer;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .theme-switch input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .theme-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 11px;
+            background: linear-gradient(180deg, #17181f 0%, #0b0c10 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .theme-thumb {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #4b5266 0%, #252934 65%, #191c24 100%);
+            border: 1px solid rgba(180, 198, 255, 0.45);
+            box-shadow:
+                0 4px 12px rgba(0, 0, 0, 0.65),
+                0 0 14px rgba(130, 155, 255, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #eef2ff;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease, color 0.32s ease;
+        }
+
+        .theme-thumb svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+        }
+
+        .theme-thumb .icon-sun {
+            display: none;
+        }
+
+        .theme-switch input:checked + .theme-slider {
+            background: linear-gradient(180deg, #f3f3f6 0%, #e4e4ea 100%);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .theme-switch input:checked + .theme-slider .theme-thumb {
+            transform: translateX(30px);
+            background: linear-gradient(135deg, #fffdf7 0%, #f7e7b4 55%, #e6b83a 100%);
+            border-color: rgba(212, 175, 55, 0.85);
+            color: #2b2108;
+            box-shadow:
+                0 4px 14px rgba(212, 175, 55, 0.45),
+                0 0 18px rgba(243, 207, 85, 0.65),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .theme-switch input:checked + .theme-slider .icon-moon {
+            display: none;
+        }
+
+        .theme-switch input:checked + .theme-slider .icon-sun {
+            display: block;
         }
 
         .btn-gold {
@@ -248,77 +355,6 @@
             color: #080808;
             border-color: var(--gold);
             box-shadow: 0 0 20px rgba(212, 175, 55, 0.28);
-        }
-
-        /* Ползунок смены темы в шапке */
-        .theme-switcher-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--gold-border);
-            flex-shrink: 0;
-        }
-
-        .theme-label {
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            color: var(--text-gray);
-            transition: color 0.25s ease;
-            user-select: none;
-        }
-
-        .theme-label.active {
-            color: var(--gold-bright);
-            font-weight: 600;
-        }
-
-        .theme-switch {
-            position: relative;
-            display: inline-block;
-            width: 42px;
-            height: 22px;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .theme-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .theme-slider {
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid var(--gold-border);
-            border-radius: 999px;
-            transition: 0.3s ease;
-        }
-
-        .theme-slider::before {
-            content: "";
-            position: absolute;
-            height: 16px;
-            width: 16px;
-            left: 2px;
-            top: 2px;
-            background: var(--gold);
-            border-radius: 50%;
-            transition: 0.3s ease;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
-        }
-
-        .theme-switch input:checked + .theme-slider {
-            background: rgba(184, 140, 20, 0.25);
-        }
-
-        .theme-switch input:checked + .theme-slider::before {
-            transform: translateX(20px);
-            background: #b88c14;
         }
 
         /* Hero Section */
@@ -1563,7 +1599,7 @@
         }
 
         /* Адаптив */
-        @media (max-width: 1120px) {
+        @media (max-width: 1160px) {
             nav {
                 display: none;
             }
@@ -1611,12 +1647,21 @@
             .hero-metrics {
                 grid-template-columns: 1fr;
             }
-            .theme-label {
-                display: none;
+            .theme-switch {
+                width: 56px;
+                height: 32px;
+            }
+            .theme-thumb {
+                width: 24px;
+                height: 24px;
+                border-radius: 7px;
+            }
+            .theme-switch input:checked + .theme-slider .theme-thumb {
+                transform: translateX(24px);
             }
             .header-right .btn-outline {
-                padding: 9px 14px;
-                font-size: 0.72rem;
+                padding: 9px 12px;
+                font-size: 0.7rem;
             }
             .float-contact-widget {
                 right: 16px;
@@ -1643,24 +1688,42 @@
                 <span class="brand-text">TKACHEV<span>.PRO</span></span>
             </a>
             <nav>
-                <a href="#about">Обо мне</a>
-                <a href="#pipeline">Схема</a>
-                <a href="#services">Услуги</a>
-                <a href="#works">Портфолио</a>
-                <a href="#workflow">Процесс</a>
-                <a href="#brief">Рассчитать</a>
-                <a href="#faq">FAQ</a>
+                <a href="#about" data-i18n="nav_about">Обо мне</a>
+                <a href="#pipeline" data-i18n="nav_pipeline">Схема</a>
+                <a href="#services" data-i18n="nav_services">Услуги</a>
+                <a href="#works" data-i18n="nav_works">Портфолио</a>
+                <a href="#workflow" data-i18n="nav_workflow">Процесс</a>
+                <a href="#brief" data-i18n="nav_brief">Рассчитать</a>
+                <a href="#faq" data-i18n="nav_faq">FAQ</a>
             </nav>
             <div class="header-right">
-                <div class="theme-switcher-bar" title="Переключить тему сайта">
-                    <span class="theme-label active" id="labelDark">Тёмная</span>
-                    <label class="theme-switch" aria-label="Переключить тему сайта">
-                        <input type="checkbox" id="themeToggle">
-                        <span class="theme-slider"></span>
-                    </label>
-                    <span class="theme-label" id="labelLight">Светлая</span>
-                </div>
-                <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить задачу</a>
+                <button type="button" class="lang-switch-btn" id="langToggle" title="Switch language / Переключить язык">EN</button>
+                <label class="theme-switch" title="Переключить тему сайта" aria-label="Переключить тему сайта">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="theme-slider">
+                        <span class="theme-thumb">
+                            <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true">
+                                <rect x="6" y="1" width="2" height="2"/>
+                                <rect x="9" y="2" width="1" height="1"/>
+                                <rect x="11" y="3" width="2" height="2"/>
+                                <rect x="9" y="5" width="1" height="1"/>
+                                <path d="M7.5 3A5.2 5.2 0 1 0 13 8.5 4.4 4.4 0 0 1 7.5 3z"/>
+                            </svg>
+                            <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true">
+                                <circle cx="8" cy="8" r="2.5"/>
+                                <rect x="7" y="1" width="2" height="2"/>
+                                <rect x="7" y="13" width="2" height="2"/>
+                                <rect x="1" y="7" width="2" height="2"/>
+                                <rect x="13" y="7" width="2" height="2"/>
+                                <rect x="3" y="3" width="1.5" height="1.5"/>
+                                <rect x="11.5" y="11.5" width="1.5" height="1.5"/>
+                                <rect x="11.5" y="3" width="1.5" height="1.5"/>
+                                <rect x="3" y="11.5" width="1.5" height="1.5"/>
+                            </svg>
+                        </span>
+                    </span>
+                </label>
+                <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="header_cta">Обсудить задачу</a>
             </div>
         </div>
     </header>
@@ -1674,28 +1737,28 @@
                     <span>SYSTEM_ANALYST // FULLSTACK_DEV // DESIGN</span>
                 </div>
                 <h1>
-                    Создаю цифровое превосходство
-                    <span>от логики до релиза</span>
+                    <span data-i18n-inline="hero_h1_line1">Создаю цифровое превосходство</span>
+                    <span data-i18n="hero_h1_line2">от логики до релиза</span>
                 </h1>
-                <p class="hero-desc">
+                <p class="hero-desc" data-i18n="hero_desc">
                     Кирилл Ткачев — системный аналитик и разработчик. В отличие от потоковых студий, я сначала проектирую бизнес-логику, базу данных и архитектуру, а затем оборачиваю её в премиальный интерфейс и чистый код.
                 </p>
                 <div class="hero-actions">
-                    <a href="#works" class="btn-gold">Смотреть проекты</a>
-                    <a href="#brief" class="btn-outline">Подобрать решение</a>
+                    <a href="#works" class="btn-gold" data-i18n="hero_btn_works">Смотреть проекты</a>
+                    <a href="#brief" class="btn-outline" data-i18n="hero_btn_brief">Подобрать решение</a>
                 </div>
                 <div class="hero-metrics">
                     <div class="metric-item">
                         <strong>UML / BPMN</strong>
-                        <span>Проектирование до кода</span>
+                        <span data-i18n="metric_1">Проектирование до кода</span>
                     </div>
                     <div class="metric-item">
                         <strong>50 / 50</strong>
-                        <span>Фиксация сметы в ТЗ</span>
+                        <span data-i18n="metric_2">Фиксация сметы в ТЗ</span>
                     </div>
                     <div class="metric-item">
-                        <strong>Под ключ</strong>
-                        <span>Аналитика, код и бренд</span>
+                        <strong data-i18n="metric_3_val">Под ключ</strong>
+                        <span data-i18n="metric_3">Аналитика, код и бренд</span>
                     </div>
                 </div>
             </div>
@@ -1717,9 +1780,9 @@
     <section id="about">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-tag">// 00. ОБ ИНЖЕНЕРЕ</span>
-                <h2>Опыт и ключевые навыки</h2>
-                <p>Практический опыт системного анализа высоконагруженных сценариев, интеграций и разработки цифровых решений.</p>
+                <span class="section-tag" data-i18n="about_tag">// 00. ОБ ИНЖЕНЕРЕ</span>
+                <h2 data-i18n="about_title">Опыт и ключевые навыки</h2>
+                <p data-i18n="about_subtitle">Практический опыт системного анализа высоконагруженных сценариев, интеграций и разработки цифровых решений.</p>
             </div>
 
             <div class="about-card reveal">
@@ -1729,31 +1792,31 @@
                 </div>
 
                 <div class="about-info">
-                    <h3>Кирилл Ткачев</h3>
-                    <p>
+                    <h3 data-i18n="about_name">Кирилл Ткачев</h3>
+                    <p data-i18n="about_p1">
                         Провожу полный цикл системного анализа: от сбора и формализации требований с заказчиком, поддержки и подрядчиков до описания API, структур БД, диаграмм и сопровождения релизов.
                     </p>
-                    <p>
+                    <p data-i18n="about_p2">
                         На проектах прорабатывал сложные пользовательские сценарии, статусные модели, интеграции через REST API и вебхуки, обработку ошибок/таймаутов, идемпотентность и ретраи, а также ставил задачи командам FE и BE.
                     </p>
 
-                    <div class="skills-group-title">// Анализ, моделирование и процессы</div>
+                    <div class="skills-group-title" data-i18n="skills_g1">// Анализ, моделирование и процессы</div>
                     <div class="skills-chips">
                         <span class="skill-chip">UML</span>
                         <span class="skill-chip">BPMN</span>
                         <span class="skill-chip">User Story</span>
                         <span class="skill-chip">Use case</span>
-                        <span class="skill-chip">Sequence-диаграммы</span>
-                        <span class="skill-chip">ER-модели</span>
+                        <span class="skill-chip" data-i18n="skill_seq">Sequence-диаграммы</span>
+                        <span class="skill-chip" data-i18n="skill_er">ER-модели</span>
                         <span class="skill-chip">Agile</span>
                         <span class="skill-chip">Scrum</span>
                         <span class="skill-chip">Kanban</span>
                     </div>
 
-                    <div class="skills-group-title">// Интеграции, API, данные и инструменты</div>
+                    <div class="skills-group-title" data-i18n="skills_g2">// Интеграции, API, данные и инструменты</div>
                     <div class="skills-chips">
                         <span class="skill-chip">SQL</span>
-                        <span class="skill-chip">Базы данных</span>
+                        <span class="skill-chip" data-i18n="skill_db">Базы данных</span>
                         <span class="skill-chip">HTTP</span>
                         <span class="skill-chip">REST API</span>
                         <span class="skill-chip">JSON</span>
@@ -1773,47 +1836,45 @@
     <section id="pipeline">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-tag">// АРХИТЕКТУРА И ПОСТАВКА</span>
-                <h2>Как связываются слои продукта</h2>
-                <p>Нажмите на любой этап цепочки, чтобы посмотреть, какой артефакт закрывает риски проекта.</p>
+                <span class="section-tag" data-i18n="pipe_tag">// АРХИТЕКТУРА И ПОСТАВКА</span>
+                <h2 data-i18n="pipe_title">Как связываются слои продукта</h2>
+                <p data-i18n="pipe_subtitle">Нажмите на любой этап цепочки, чтобы посмотреть, какой артефакт закрывает риски проекта.</p>
             </div>
 
             <div class="pipeline-card reveal">
                 <div class="pipeline-flow" id="pipelineFlow">
-                    <button type="button" class="pipeline-node active" data-detail="[01. ТРЕБОВАНИЯ] Фиксирую цели бизнеса, пользовательские сценарии, BPMN/UML и граничные случаи до старта кода — чтобы не переделывать логику на полпути.">
+                    <button type="button" class="pipeline-node active" data-step="req">
                         <span class="pipeline-step-code">01 // REQ &amp; BPMN</span>
-                        <strong>Требования</strong>
-                        <span>Сценарии, роли, ТЗ и критерии приёмки</span>
+                        <strong data-i18n="pipe_1_title">Требования</strong>
+                        <span data-i18n="pipe_1_desc">Сценарии, роли, ТЗ и критерии приёмки</span>
                     </button>
 
-                    <button type="button" class="pipeline-node" data-detail="[02. БАЗА ДАННЫХ] Проектирую сущности, связи, статусы и индексы — чтобы данные оставались целостными при росте нагрузки.">
+                    <button type="button" class="pipeline-node" data-step="db">
                         <span class="pipeline-step-code">02 // ER &amp; SQL</span>
-                        <strong>База данных</strong>
-                        <span>Модель данных, статусы и валидации</span>
+                        <strong data-i18n="pipe_2_title">База данных</strong>
+                        <span data-i18n="pipe_2_desc">Модель данных, статусы и валидации</span>
                     </button>
 
-                    <button type="button" class="pipeline-node" data-detail="[03. API &amp; ИНТЕГРАЦИИ] Описываю контракты REST API, вебхуки, очереди и обработку ошибок/таймаутов для связки сервисов.">
+                    <button type="button" class="pipeline-node" data-step="api">
                         <span class="pipeline-step-code">03 // REST &amp; EVENTS</span>
-                        <strong>API</strong>
-                        <span>Контракты, вебхуки, очереди и ретраи</span>
+                        <strong data-i18n="pipe_3_title">API</strong>
+                        <span data-i18n="pipe_3_desc">Контракты, вебхуки, очереди и ретраи</span>
                     </button>
 
-                    <button type="button" class="pipeline-node" data-detail="[04. ФРОНТЕНД &amp; UI] Собираю понятный интерфейс, формы, калькуляторы и состояния загрузки под десктоп и мобильные экраны.">
+                    <button type="button" class="pipeline-node" data-step="fe">
                         <span class="pipeline-step-code">04 // UI &amp; LOGIC</span>
-                        <strong>Фронтенд</strong>
-                        <span>Адаптивный интерфейс и сценарии клиента</span>
+                        <strong data-i18n="pipe_4_title">Фронтенд</strong>
+                        <span data-i18n="pipe_4_desc">Адаптивный интерфейс и сценарии клиента</span>
                     </button>
 
-                    <button type="button" class="pipeline-node" data-detail="[05. ДЕПЛОЙ &amp; ЗАПУСК] Выкатываю сборку, настраиваю домен, HTTPS, аналитику и передаю проект в рабочую эксплуатацию.">
+                    <button type="button" class="pipeline-node" data-step="deploy">
                         <span class="pipeline-step-code">05 // RELEASE</span>
-                        <strong>Деплой</strong>
-                        <span>Домен, SSL, проверка и передача релиза</span>
+                        <strong data-i18n="pipe_5_title">Деплой</strong>
+                        <span data-i18n="pipe_5_desc">Домен, SSL, проверка и передача релиза</span>
                     </button>
                 </div>
 
-                <div class="pipeline-inspector" id="pipelineInspector">
-                    [01. ТРЕБОВАНИЯ] Фиксирую цели бизнеса, пользовательские сценарии, BPMN/UML и граничные случаи до старта кода — чтобы не переделывать логику на полпути.
-                </div>
+                <div class="pipeline-inspector" id="pipelineInspector"></div>
             </div>
         </div>
     </section>
@@ -1822,54 +1883,54 @@
     <section id="services">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-tag">// 01. КОМПЕТЕНЦИИ</span>
-                <h2>Инженерный подход к задачам</h2>
-                <p>Закрываю полный цикл создания продукта: от глубокого разбора процессов до упаковки бренда и запуска.</p>
+                <span class="section-tag" data-i18n="srv_tag">// 01. КОМПЕТЕНЦИИ</span>
+                <h2 data-i18n="srv_title">Инженерный подход к задачам</h2>
+                <p data-i18n="srv_subtitle">Закрываю полный цикл создания продукта: от глубокого разбора процессов до упаковки бренда и запуска.</p>
             </div>
 
             <div class="services-grid">
                 <div class="service-card reveal">
                     <span class="service-num">[01] SYSTEM_ANALYSIS</span>
-                    <h3>Системный анализ и ТЗ</h3>
-                    <p>Убираю хаос перед разработкой, чтобы вы не переплачивали за переделки и потерянные заявки.</p>
+                    <h3 data-i18n="srv_1_h3">Системный анализ и ТЗ</h3>
+                    <p data-i18n="srv_1_p">Убираю хаос перед разработкой, чтобы вы не переплачивали за переделки и потерянные заявки.</p>
                     <ul class="service-list">
-                        <li>Моделирование процессов (UML / BPMN)</li>
-                        <li>Проектирование БД (SQL / NoSQL) и API</li>
-                        <li>Исчерпывающее техническое задание</li>
+                        <li data-i18n="srv_1_l1">Моделирование процессов (UML / BPMN)</li>
+                        <li data-i18n="srv_1_l2">Проектирование БД (SQL / NoSQL) и API</li>
+                        <li data-i18n="srv_1_l3">Исчерпывающее техническое задание</li>
                     </ul>
                     <div class="service-footer">
-                        <span>Срок: от 2–4 дней</span>
-                        <span>Фикс. ТЗ</span>
+                        <span data-i18n="srv_1_f1">Срок: от 2–4 дней</span>
+                        <span data-i18n="srv_1_f2">Фикс. ТЗ</span>
                     </div>
                 </div>
 
                 <div class="service-card reveal">
                     <span class="service-num">[02] WEB_DEVELOPMENT</span>
-                    <h3>Сайты и веб-платформы</h3>
-                    <p>Быстрые, адаптивные сайты, калькуляторы и сервисы, заточенные под конверсию в клиентов.</p>
+                    <h3 data-i18n="srv_2_h3">Сайты и веб-платформы</h3>
+                    <p data-i18n="srv_2_p">Быстрые, адаптивные сайты, калькуляторы и сервисы, заточенные под конверсию в клиентов.</p>
                     <ul class="service-list">
-                        <li>Лендинги, каталоги и e-commerce</li>
-                        <li>Интерактивные калькуляторы и формы</li>
-                        <li>SEO-база и интеграция ИИ-ассистентов</li>
+                        <li data-i18n="srv_2_l1">Лендинги, каталоги и e-commerce</li>
+                        <li data-i18n="srv_2_l2">Интерактивные калькуляторы и формы</li>
+                        <li data-i18n="srv_2_l3">SEO-база и интеграция ИИ-ассистентов</li>
                     </ul>
                     <div class="service-footer">
-                        <span>Срок: от 1–3 недель</span>
-                        <span>Чистый код</span>
+                        <span data-i18n="srv_2_f1">Срок: от 1–3 недель</span>
+                        <span data-i18n="srv_2_f2">Чистый код</span>
                     </div>
                 </div>
 
                 <div class="service-card reveal">
                     <span class="service-num">[03] BRAND_IDENTITY</span>
-                    <h3>Брендинг и айдентика</h3>
-                    <p>Визуальная упаковка, которая формирует доверие и дорогой образ с первых секунд.</p>
+                    <h3 data-i18n="srv_3_h3">Брендинг и айдентика</h3>
+                    <p data-i18n="srv_3_p">Визуальная упаковка, которая формирует доверие и дорогой образ с первых секунд.</p>
                     <ul class="service-list">
-                        <li>Разработка логотипов и фирменного знака</li>
-                        <li>Дизайн премиальных визиток и носителей</li>
-                        <li>Единая дизайн-система для бизнеса</li>
+                        <li data-i18n="srv_3_l1">Разработка логотипов и фирменного знака</li>
+                        <li data-i18n="srv_3_l2">Дизайн премиальных визиток и носителей</li>
+                        <li data-i18n="srv_3_l3">Единая дизайн-система для бизнеса</li>
                     </ul>
                     <div class="service-footer">
-                        <span>Срок: от 3–7 дней</span>
-                        <span>Исходники</span>
+                        <span data-i18n="srv_3_f1">Срок: от 3–7 дней</span>
+                        <span data-i18n="srv_3_f2">Исходники</span>
                     </div>
                 </div>
             </div>
@@ -1880,220 +1941,193 @@
     <section id="works">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-tag">// 02. ПОРТФОЛИО</span>
-                <h2>Избранные проекты</h2>
-                <p>Реальные кейсы в веб-разработке, корпоративной айдентике и печатном дизайне. Нажмите «Смотреть кейс» для разбора.</p>
+                <span class="section-tag" data-i18n="works_tag">// 02. ПОРТФОЛИО</span>
+                <h2 data-i18n="works_title">Избранные проекты</h2>
+                <p data-i18n="works_subtitle">Реальные кейсы в веб-разработке, корпоративной айдентике и печатном дизайне. Нажмите «Смотреть кейс» для разбора.</p>
             </div>
 
             <div class="portfolio-filters reveal">
-                <button class="filter-btn active" data-filter="all">Все проекты (9)</button>
-                <button class="filter-btn" data-filter="web">Web-разработка</button>
-                <button class="filter-btn" data-filter="cards">Дизайн визиток</button>
-                <button class="filter-btn" data-filter="logos">Логотипы и айдентика</button>
+                <button class="filter-btn active" data-filter="all" data-i18n="flt_all">Все проекты (9)</button>
+                <button class="filter-btn" data-filter="web" data-i18n="flt_web">Web-разработка</button>
+                <button class="filter-btn" data-filter="cards" data-i18n="flt_cards">Дизайн визиток</button>
+                <button class="filter-btn" data-filter="logos" data-i18n="flt_logos">Логотипы и айдентика</button>
             </div>
 
             <div class="portfolio-grid" id="portfolioGrid">
                 <!-- Web -->
-                <div class="project-card reveal" data-category="web"
-                     data-task="Запустить сайт для компании натяжных потолков с быстрой отправкой заявок и базовым SEO."
-                     data-solution="Собрал адаптивный тёмный интерфейс, структурировал сценарии заявок и подготовил SEO-основу."
-                     data-result="Готовый продающий сайт с понятной навигацией и быстрым выходом в контакт с клиентом.">
-                    <div class="project-thumb" data-modal-img="avm_web.png" data-modal-title="AVM Systems" data-modal-desc="Сайт и система приёма заявок для компании натяжных потолков. Премиальный тёмный UI, адаптив и базовая SEO-оптимизация." data-modal-url="https://avm-ceiling-systems-krd.netlify.app" data-modal-cta="Смотреть сайт">
+                <div class="project-card reveal" data-category="web" data-case-key="avm_web" data-url="https://avm-ceiling-systems-krd.netlify.app">
+                    <div class="project-thumb">
                         <span class="project-badge">WEB // PROD</span>
                         <img src="avm_web.png" alt="AVM Systems">
                     </div>
                     <div class="project-body">
-                        <h4>AVM Systems</h4>
-                        <p>Сайт и система приёма заявок для компании натяжных потолков. Премиальный тёмный UI, адаптив и базовая SEO-оптимизация.</p>
+                        <h4 data-i18n="p_avm_web_t">AVM Systems</h4>
+                        <p data-i18n="p_avm_web_d">Сайт и система приёма заявок для компании натяжных потолков. Премиальный тёмный UI, адаптив и базовая SEO-оптимизация.</p>
                         <div class="project-tags">
                             <span>HTML5 / CSS3</span>
                             <span>JS</span>
                             <span>SEO</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://avm-ceiling-systems-krd.netlify.app" target="_blank" class="btn-outline">Смотреть сайт</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://avm-ceiling-systems-krd.netlify.app" target="_blank" class="btn-outline" data-i18n="btn_site">Смотреть сайт</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="web"
-                     data-task="Удобно представить продукцию пасеки и упростить оформление заказа покупателями."
-                     data-solution="Спроектировал каталог с акцентом на натуральность и быстрый путь от выбора товара до заявки."
-                     data-result="Аккуратная витрина с адаптивной сеткой под любые экраны и прозрачной подачей ассортимента.">
-                    <div class="project-thumb" data-modal-img="azov_bee_web.png" data-modal-title="Azov Bee II" data-modal-desc="Платформа для реализации натурального мёда собственной пасеки. Удобная витрина товаров и быстрый заказ." data-modal-url="https://azov-bee-ii.github.io" data-modal-cta="Смотреть сайт">
+                <div class="project-card reveal" data-category="web" data-case-key="azov_bee" data-url="https://azov-bee-ii.github.io">
+                    <div class="project-thumb">
                         <span class="project-badge">WEB // E-COM</span>
                         <img src="azov_bee_web.png" alt="Azov Bee II">
                     </div>
                     <div class="project-body">
-                        <h4>Azov Bee II</h4>
-                        <p>Платформа для реализации натурального мёда собственной пасеки. Удобная витрина товаров и быстрый заказ.</p>
+                        <h4 data-i18n="p_bee_web_t">Azov Bee II</h4>
+                        <p data-i18n="p_bee_web_d">Платформа для реализации натурального мёда собственной пасеки. Удобная витрина товаров и быстрый заказ.</p>
                         <div class="project-tags">
                             <span>UI/UX</span>
-                            <span>Каталог</span>
-                            <span>Адаптив</span>
+                            <span data-i18n="tag_catalog">Каталог</span>
+                            <span data-i18n="tag_resp">Адаптив</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://azov-bee-ii.github.io" target="_blank" class="btn-outline">Смотреть сайт</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://azov-bee-ii.github.io" target="_blank" class="btn-outline" data-i18n="btn_site">Смотреть сайт</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="web"
-                     data-task="Передать атмосферу отдыха у моря и направить гостей к бронированию."
-                     data-solution="Создал атмосферный лендинг с чёткой иерархией блоков и точками захвата заявок."
-                     data-result="Цельная презентация объекта отдыха, работающая на доверие и прямые обращения.">
-                    <div class="project-thumb" data-modal-img="logo_almiri.png" data-modal-title="ALMIRI" data-modal-desc="Платформа для бронирования премиального отдыха у Азовского моря. Атмосферная подача и фокус на заявки." data-modal-url="https://dom-almiri.github.io" data-modal-cta="Смотреть сайт">
+                <div class="project-card reveal" data-category="web" data-case-key="almiri_web" data-url="https://dom-almiri.github.io">
+                    <div class="project-thumb">
                         <span class="project-badge">WEB // BOOKING</span>
                         <img src="logo_almiri.png" alt="ALMIRI">
                     </div>
                     <div class="project-body">
-                        <h4>ALMIRI</h4>
-                        <p>Платформа для бронирования премиального отдыха у Азовского моря. Атмосферная подача и фокус на заявки.</p>
+                        <h4 data-i18n="p_almiri_web_t">ALMIRI</h4>
+                        <p data-i18n="p_almiri_web_d">Платформа для бронирования премиального отдыха у Азовского моря. Атмосферная подача и фокус на заявки.</p>
                         <div class="project-tags">
                             <span>Landing</span>
-                            <span>Бронирование</span>
-                            <span>Дизайн</span>
+                            <span data-i18n="tag_booking">Бронирование</span>
+                            <span data-i18n="tag_design">Дизайн</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://dom-almiri.github.io" target="_blank" class="btn-outline">Смотреть сайт</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://dom-almiri.github.io" target="_blank" class="btn-outline" data-i18n="btn_site">Смотреть сайт</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="web"
-                     data-task="Объединить тренировки, планы питания и трекинг прогресса в удобном веб-приложении."
-                     data-solution="Продумал структуру программ, логику отслеживания результатов и адаптивный интерфейс."
-                     data-result="Рабочее веб-приложение с готовыми сценариями занятий и контроля прогресса.">
-                    <div class="project-thumb" data-modal-img="фит.png" data-modal-title="Фит+" data-modal-desc="Веб- и мобильное фитнес-приложение со структурированными программами тренировок, планами питания и отслеживанием прогресса." data-modal-url="https://fit-plus-mauve.vercel.app/" data-modal-cta="Открыть приложение">
+                <div class="project-card reveal" data-category="web" data-case-key="fit_plus" data-url="https://fit-plus-mauve.vercel.app/">
+                    <div class="project-thumb">
                         <span class="project-badge">APP // FITNESS</span>
                         <img src="фит.png" alt="Фит+">
                     </div>
                     <div class="project-body">
-                        <h4>Фит+</h4>
-                        <p>Веб- и мобильное фитнес-приложение со структурированными программами тренировок, планами питания и отслеживанием прогресса.</p>
+                        <h4 data-i18n="p_fit_t">Фит+</h4>
+                        <p data-i18n="p_fit_d">Веб- и мобильное фитнес-приложение со структурированными программами тренировок, планами питания и отслеживанием прогресса.</p>
                         <div class="project-tags">
                             <span>Web App</span>
-                            <span>Программы</span>
-                            <span>Прогресс</span>
+                            <span data-i18n="tag_programs">Программы</span>
+                            <span data-i18n="tag_progress">Прогресс</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://fit-plus-mauve.vercel.app/" target="_blank" class="btn-outline">Открыть приложение</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://fit-plus-mauve.vercel.app/" target="_blank" class="btn-outline" data-i18n="btn_app">Открыть приложение</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Визитки -->
-                <div class="project-card reveal" data-category="cards"
-                     data-task="Создать статусную визитку, подчёркивающую премиальный уровень компании."
-                     data-solution="Разработал строгую композицию на тёмном фоне с контрастными золотыми акцентами под печать/тиснение."
-                     data-result="Запоминающийся носитель бренда для личных встреч и переговоров.">
-                    <div class="project-thumb" data-modal-img="vizitka_avm_dark.png" data-modal-title="AVM Premium Card" data-modal-desc="Статусный дизайн визитных карточек на глубоком тёмном фоне с акцентом под золотое тиснение." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Заказать в Telegram">
+                <div class="project-card reveal" data-category="cards" data-case-key="avm_card" data-url="https://t.me/Kirill1098">
+                    <div class="project-thumb">
                         <span class="project-badge">PRINT // VIP</span>
                         <img src="vizitka_avm_dark.png" alt="Визитка AVM">
                     </div>
                     <div class="project-body">
-                        <h4>AVM Premium Card</h4>
-                        <p>Статусный дизайн визитных карточек на глубоком тёмном фоне с акцентом под золотое тиснение.</p>
+                        <h4 data-i18n="p_avm_card_t">AVM Premium Card</h4>
+                        <p data-i18n="p_avm_card_d">Статусный дизайн визитных карточек на глубоком тёмном фоне с акцентом под золотое тиснение.</p>
                         <div class="project-tags">
-                            <span>Полиграфия</span>
-                            <span>Премиум</span>
+                            <span data-i18n="tag_print">Полиграфия</span>
+                            <span data-i18n="tag_premium">Премиум</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Заказать дизайн</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="btn_order_card">Заказать дизайн</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="cards"
-                     data-task="Оформить визитку для магазина мёда в тёплой и естественной подаче."
-                     data-solution="Подобрал природную палитру, аккуратную типографику и читаемую структуру контактов."
-                     data-result="Готовый макет визитки, поддерживающий образ натурального продукта.">
-                    <div class="project-thumb" data-modal-img="vizitka_bee.png" data-modal-title="Bee Shop Card" data-modal-desc="Тёплый, органический дизайн визиток для магазина натурального мёда с акцентом на доверие и натуральность." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Заказать в Telegram">
+                <div class="project-card reveal" data-category="cards" data-case-key="bee_card" data-url="https://t.me/Kirill1098">
+                    <div class="project-thumb">
                         <span class="project-badge">PRINT // BRAND</span>
                         <img src="vizitka_bee.png" alt="Визитка Bee Shop">
                     </div>
                     <div class="project-body">
-                        <h4>Bee Shop Card</h4>
-                        <p>Тёплый, органический дизайн визиток для магазина натурального мёда с акцентом на доверие и натуральность.</p>
+                        <h4 data-i18n="p_bee_card_t">Bee Shop Card</h4>
+                        <p data-i18n="p_bee_card_d">Тёплый, органический дизайн визиток для магазина натурального мёда с акцентом на доверие и натуральность.</p>
                         <div class="project-tags">
-                            <span>Айдентика</span>
-                            <span>Печать</span>
+                            <span data-i18n="tag_identity">Айдентика</span>
+                            <span data-i18n="tag_print_short">Печать</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Заказать дизайн</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="btn_order_card">Заказать дизайн</a>
                         </div>
                     </div>
                 </div>
 
                 <!-- Логотипы -->
-                <div class="project-card reveal" data-category="logos"
-                     data-task="Сформировать узнаваемый знак и визуальный стиль для курортного проекта."
-                     data-solution="Разработал лаконичную айдентику с морским характером и аккуратной геометрией."
-                     data-result="Единый визуальный стиль, который легко масштабируется на сайт и носители.">
-                    <div class="project-thumb" data-modal-img="logo_almiri.png" data-modal-title="Almiri Identity" data-modal-desc="Логотип и визуальная айдентика для гостиничного бизнеса в эстетике морского премиума." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Обсудить в Telegram">
+                <div class="project-card reveal" data-category="logos" data-case-key="almiri_logo" data-url="https://t.me/Kirill1098">
+                    <div class="project-thumb">
                         <span class="project-badge">LOGO // IDENTITY</span>
                         <img src="logo_almiri.png" alt="Logo Almiri">
                     </div>
                     <div class="project-body">
-                        <h4>Almiri Identity</h4>
-                        <p>Логотип и визуальная айдентика для гостиничного бизнеса в эстетике морского премиума.</p>
+                        <h4 data-i18n="p_almiri_logo_t">Almiri Identity</h4>
+                        <p data-i18n="p_almiri_logo_d">Логотип и визуальная айдентика для гостиничного бизнеса в эстетике морского премиума.</p>
                         <div class="project-tags">
-                            <span>Логотип</span>
+                            <span data-i18n="tag_logo">Логотип</span>
                             <span>HoReCa</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить логотип</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="btn_logo">Обсудить логотип</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="logos"
-                     data-task="Создать дружелюбный и запоминающийся логотип-персонаж для бренда мёда."
-                     data-solution="Отрисовал характерный символ с читаемыми формами, который хорошо смотрится в мелком масштабе."
-                     data-result="Уникальный фирменный знак для упаковки, соцсетей и рекламных материалов.">
-                    <div class="project-thumb" data-modal-img="logo_bee_shop.png" data-modal-title="Пчелиная Лавка" data-modal-desc="Иллюстративный фирменный знак с уникальным персонажем для бренда продуктов пчеловодства." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Обсудить в Telegram">
+                <div class="project-card reveal" data-category="logos" data-case-key="bee_logo" data-url="https://t.me/Kirill1098">
+                    <div class="project-thumb">
                         <span class="project-badge">LOGO // MASCOT</span>
                         <img src="logo_bee_shop.png" alt="Logo Bee Shop">
                     </div>
                     <div class="project-body">
-                        <h4>Пчелиная Лавка</h4>
-                        <p>Иллюстративный фирменный знак с уникальным персонажем для бренда продуктов пчеловодства.</p>
+                        <h4 data-i18n="p_bee_logo_t">Пчелиная Лавка</h4>
+                        <p data-i18n="p_bee_logo_d">Иллюстративный фирменный знак с уникальным персонажем для бренда продуктов пчеловодства.</p>
                         <div class="project-tags">
-                            <span>Персонаж</span>
-                            <span>Упаковка</span>
+                            <span data-i18n="tag_mascot">Персонаж</span>
+                            <span data-i18n="tag_pack">Упаковка</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить логотип</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="btn_logo">Обсудить логотип</a>
                         </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal" data-category="logos"
-                     data-task="Сделать строгий инженерный логотип без лишних декоративных элементов."
-                     data-solution="Построил знак на чёткой геометрии и сбалансированных пропорциях."
-                     data-result="Чистый технический логотип, подчёркивающий надёжность и точность.">
-                    <div class="project-thumb" data-modal-img="logo_avm_clean.png" data-modal-title="AVM Branding" data-modal-desc="Строгий технический стиль, геометрия и чистота линий для инженерно-строительной компании." data-modal-url="https://t.me/Kirill1098" data-modal-cta="Обсудить в Telegram">
+                <div class="project-card reveal" data-category="logos" data-case-key="avm_logo" data-url="https://t.me/Kirill1098">
+                    <div class="project-thumb">
                         <span class="project-badge">LOGO // TECH</span>
                         <img src="logo_avm_clean.png" alt="Logo AVM">
                     </div>
                     <div class="project-body">
-                        <h4>AVM Branding</h4>
-                        <p>Строгий технический стиль, геометрия и чистота линий для инженерно-строительной компании.</p>
+                        <h4 data-i18n="p_avm_logo_t">AVM Branding</h4>
+                        <p data-i18n="p_avm_logo_d">Строгий технический стиль, геометрия и чистота линий для инженерно-строительной компании.</p>
                         <div class="project-tags">
-                            <span>Геометрия</span>
-                            <span>Брендбук</span>
+                            <span data-i18n="tag_geom">Геометрия</span>
+                            <span data-i18n="tag_brandbook">Брендбук</span>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-gold open-case-btn">Смотреть кейс</button>
-                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Обсудить логотип</a>
+                            <button type="button" class="btn-gold open-case-btn" data-i18n="btn_case">Смотреть кейс</button>
+                            <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="btn_logo">Обсудить логотип</a>
                         </div>
                     </div>
                 </div>
@@ -2104,27 +2138,27 @@
     <!-- Модальное окно просмотра кейса -->
     <div class="case-modal" id="caseModal" aria-hidden="true">
         <div class="case-modal-card">
-            <button type="button" class="case-modal-close" id="caseModalClose" aria-label="Закрыть">&times;</button>
+            <button type="button" class="case-modal-close" id="caseModalClose" aria-label="Close">&times;</button>
             <img src="" alt="" class="case-modal-img" id="caseModalImg">
             <h3 class="case-modal-title" id="caseModalTitle"></h3>
             <p class="case-modal-desc" id="caseModalDesc"></p>
             <div class="case-zrr-grid">
                 <div class="case-zrr-item">
-                    <span class="case-zrr-label">// Задача</span>
+                    <span class="case-zrr-label" data-i18n="zrr_task_lbl">// Задача</span>
                     <p id="caseModalTask"></p>
                 </div>
                 <div class="case-zrr-item">
-                    <span class="case-zrr-label">// Решение</span>
+                    <span class="case-zrr-label" data-i18n="zrr_sol_lbl">// Решение</span>
                     <p id="caseModalSolution"></p>
                 </div>
                 <div class="case-zrr-item">
-                    <span class="case-zrr-label">// Результат</span>
+                    <span class="case-zrr-label" data-i18n="zrr_res_lbl">// Результат</span>
                     <p id="caseModalResult"></p>
                 </div>
             </div>
             <div class="case-modal-footer">
                 <a href="#" target="_blank" class="btn-gold" id="caseModalPrimaryLink">Открыть</a>
-                <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline">Написать в Telegram</a>
+                <a href="https://t.me/Kirill1098" target="_blank" class="btn-outline" data-i18n="modal_tg">Написать в Telegram</a>
             </div>
         </div>
     </div>
@@ -2133,46 +2167,46 @@
     <section id="workflow">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-tag">// 03. ПРОЦЕСС</span>
-                <h2>Как я работаю</h2>
-                <p>Прозрачный инженерный пайплайн без хаоса, срывов и «сюрпризов» в бюджете.</p>
+                <span class="section-tag" data-i18n="wf_tag">// 03. ПРОЦЕСС</span>
+                <h2 data-i18n="wf_title">Как я работаю</h2>
+                <p data-i18n="wf_subtitle">Прозрачный инженерный пайплайн без хаоса, срывов и «сюрпризов» в бюджете.</p>
             </div>
 
             <div class="steps-grid">
                 <div class="step-box reveal">
                     <div class="step-top">
                         <span class="step-num">01</span>
-                        <span class="step-time">1–3 дня</span>
+                        <span class="step-time" data-i18n="st_1_t">1–3 дня</span>
                     </div>
-                    <h4>Аналитика и ТЗ</h4>
-                    <p>Разбираю задачи бизнеса, целевую аудиторию и сценарии. Фиксирую объём работ и итоговую смету.</p>
+                    <h4 data-i18n="st_1_h4">Аналитика и ТЗ</h4>
+                    <p data-i18n="st_1_p">Разбираю задачи бизнеса, целевую аудиторию и сценарии. Фиксирую объём работ и итоговую смету.</p>
                 </div>
 
                 <div class="step-box reveal">
                     <div class="step-top">
                         <span class="step-num">02</span>
-                        <span class="step-time">3–7 дней</span>
+                        <span class="step-time" data-i18n="st_2_t">3–7 дней</span>
                     </div>
-                    <h4>Архитектура и дизайн</h4>
-                    <p>Проектирую структуру страниц, логику взаимодействия и визуальную концепцию в эстетике бренда.</p>
+                    <h4 data-i18n="st_2_h4">Архитектура и дизайн</h4>
+                    <p data-i18n="st_2_p">Проектирую структуру страниц, логику взаимодействия и визуальную концепцию в эстетике бренда.</p>
                 </div>
 
                 <div class="step-box reveal">
                     <div class="step-top">
                         <span class="step-num">03</span>
-                        <span class="step-time">5–15 дней</span>
+                        <span class="step-time" data-i18n="st_3_t">5–15 дней</span>
                     </div>
-                    <h4>Разработка</h4>
-                    <p>Чистая адаптивная вёрстка, анимации, подключение форм заявок, калькуляторов и ИИ-ассистентов.</p>
+                    <h4 data-i18n="st_3_h4">Разработка</h4>
+                    <p data-i18n="st_3_p">Чистая адаптивная вёрстка, анимации, подключение форм заявок, калькуляторов и ИИ-ассистентов.</p>
                 </div>
 
                 <div class="step-box reveal">
                     <div class="step-top">
                         <span class="step-num">04</span>
-                        <span class="step-time">1–3 дня</span>
+                        <span class="step-time" data-i18n="st_4_t">1–3 дня</span>
                     </div>
-                    <h4>Тест и запуск</h4>
-                    <p>Проверяю скорость и работу на всех устройствах, подключаю домен, аналитику и передаю проект.</p>
+                    <h4 data-i18n="st_4_h4">Тест и запуск</h4>
+                    <p data-i18n="st_4_p">Проверяю скорость и работу на всех устройствах, подключаю домен, аналитику и передаю проект.</p>
                 </div>
             </div>
         </div>
@@ -2184,36 +2218,34 @@
             <div class="brief-box reveal">
                 <div class="brief-grid">
                     <div>
-                        <span class="section-tag">// 04. БЫСТРЫЙ СТАРТ</span>
-                        <h2 style="font-family: var(--display); font-size: 1.8rem; margin-bottom: 10px;">Соберите задачу за 15 секунд</h2>
-                        <p style="color: var(--text-gray); font-size: 0.92rem;">Отметьте нужные направления — система сформирует готовое сообщение для Telegram, чтобы мы сразу перешли к делу.</p>
+                        <span class="section-tag" data-i18n="br_tag">// 04. БЫСТРЫЙ СТАРТ</span>
+                        <h2 style="font-family: var(--display); font-size: 1.8rem; margin-bottom: 10px;" data-i18n="br_title">Соберите задачу за 15 секунд</h2>
+                        <p style="color: var(--text-gray); font-size: 0.92rem;" data-i18n="br_subtitle">Отметьте нужные направления — система сформирует готовое сообщение для Telegram, чтобы мы сразу перешли к делу.</p>
 
                         <div class="brief-options" id="briefServices">
-                            <button type="button" class="chip-btn selected" data-val="Разработка сайта под ключ">Сайт под ключ</button>
-                            <button type="button" class="chip-btn" data-val="Системный анализ и ТЗ">Системный анализ / ТЗ</button>
-                            <button type="button" class="chip-btn" data-val="Логотип и айдентика">Логотип / Визитки</button>
-                            <button type="button" class="chip-btn" data-val="Интеграция ИИ / автоматизация">ИИ и автоматизация</button>
-                            <button type="button" class="chip-btn" data-val="Редизайн текущего сайта">Редизайн сайта</button>
+                            <button type="button" class="chip-btn selected" data-key="srv_web">Сайт под ключ</button>
+                            <button type="button" class="chip-btn" data-key="srv_sa">Системный анализ / ТЗ</button>
+                            <button type="button" class="chip-btn" data-key="srv_brand">Логотип / Визитки</button>
+                            <button type="button" class="chip-btn" data-key="srv_ai">ИИ и автоматизация</button>
+                            <button type="button" class="chip-btn" data-key="srv_redesign">Редизайн сайта</button>
                         </div>
 
-                        <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--gold);">Срочность запуска:</p>
+                        <p style="font-family: var(--mono); font-size: 0.78rem; color: var(--gold);" data-i18n="br_time_lbl">Срочность запуска:</p>
                         <div class="brief-options" id="briefTimeline" style="margin-top: 10px; margin-bottom: 0;">
-                            <button type="button" class="chip-btn selected" data-val="В ближайшие дни">В ближайшие дни</button>
-                            <button type="button" class="chip-btn" data-val="В течение месяца">В течение месяца</button>
-                            <button type="button" class="chip-btn" data-val="Пока прицениваюсь">Пока оцениваю бюджет</button>
+                            <button type="button" class="chip-btn selected" data-key="t_soon">В ближайшие дни</button>
+                            <button type="button" class="chip-btn" data-key="t_month">В течение месяца</button>
+                            <button type="button" class="chip-btn" data-key="t_budget">Пока оцениваю бюджет</button>
                         </div>
                     </div>
 
                     <div class="brief-summary">
                         <h4>&gt; PREVIEW_MESSAGE.TXT</h4>
-                        <div class="brief-preview-text" id="briefPreview">
-                            Здравствуйте, Кирилл! Интересует: Разработка сайта под ключ. Срок запуска: В ближайшие дни. Хочу обсудить задачу и оценку.
-                        </div>
+                        <div class="brief-preview-text" id="briefPreview"></div>
                         <div class="brief-actions">
-                            <a href="https://t.me/Kirill1098" target="_blank" id="sendBriefBtn" class="btn-gold" style="width: 100%;">
+                            <a href="https://t.me/Kirill1098" target="_blank" id="sendBriefBtn" class="btn-gold" style="width: 100%;" data-i18n="br_send">
                                 Отправить в Telegram
                             </a>
-                            <button type="button" id="copyBriefBtn" class="btn-outline" style="width: 100%;">
+                            <button type="button" id="copyBriefBtn" class="btn-outline" style="width: 100%;" data-i18n="br_copy">
                                 Скопировать текст
                             </button>
                         </div>
@@ -2227,33 +2259,33 @@
     <section id="faq">
         <div class="container">
             <div class="section-head reveal">
-                <span class="section-tag">// 05. ДОВЕРИЕ И ОТВЕТЫ</span>
-                <h2>Отзывы и частые вопросы</h2>
+                <span class="section-tag" data-i18n="faq_tag">// 05. ДОВЕРИЕ И ОТВЕТЫ</span>
+                <h2 data-i18n="faq_title">Отзывы и частые вопросы</h2>
             </div>
 
             <div class="reviews-grid reveal">
                 <div class="review-card">
-                    <p>«Работа выполнена на высшем уровне. Внимание к деталям, структура и премиальный стиль — это именно то, что мы искали для запуска.»</p>
-                    <span class="review-author">— Заказчик #1 // Web &amp; Identity</span>
+                    <p data-i18n="rev_1_p">«Работа выполнена на высшем уровне. Внимание к деталям, структура и премиальный стиль — это именно то, что мы искали для запуска.»</p>
+                    <span class="review-author" data-i18n="rev_1_a">— Заказчик #1 // Web &amp; Identity</span>
                 </div>
                 <div class="review-card">
-                    <p>«Профессиональный системный подход к разработке логотипа и упаковки. Всё чётко по срокам, результат превзошёл ожидания.»</p>
-                    <span class="review-author">— Заказчик #2 // Брендинг</span>
+                    <p data-i18n="rev_2_p">«Профессиональный системный подход к разработке логотипа и упаковки. Всё чётко по срокам, результат превзошёл ожидания.»</p>
+                    <span class="review-author" data-i18n="rev_2_a">— Заказчик #2 // Брендинг</span>
                 </div>
             </div>
 
             <div class="faq-list reveal">
                 <details class="faq-item" open>
-                    <summary>Зачем нужен системный анализ, если мне нужен просто сайт?</summary>
-                    <p>Сайт без продуманной структуры, логики заявок и сценариев пользователя превращается в красивую картинку без продаж. Предварительная аналитика экономит бюджет и избавляет от дорогих переделок на этапе разработки.</p>
+                    <summary data-i18n="faq_1_q">Зачем нужен системный анализ, если мне нужен просто сайт?</summary>
+                    <p data-i18n="faq_1_a">Сайт без продуманной структуры, логики заявок и сценариев пользователя превращается в красивую картинку без продаж. Предварительная аналитика экономит бюджет и избавляет от дорогих переделок на этапе разработки.</p>
                 </details>
                 <details class="faq-item">
-                    <summary>Как устроена оплата и фиксация стоимости?</summary>
-                    <p>После обсуждения и утверждения ТЗ цена фиксируется. Стандартный порядок: 50% предоплата перед стартом проектирования и разработки, 50% — после демонстрации готового проекта перед передачей файлов и доступов.</p>
+                    <summary data-i18n="faq_2_q">Как устроена оплата и фиксация стоимости?</summary>
+                    <p data-i18n="faq_2_a">После обсуждения и утверждения ТЗ цена фиксируется. Стандартный порядок: 50% предоплата перед стартом проектирования и разработки, 50% — после демонстрации готового проекта перед передачей файлов и доступов.</p>
                 </details>
                 <details class="faq-item">
-                    <summary>Что делать, если у меня пока нет готового ТЗ?</summary>
-                    <p>Это нормально. Напишите мне в Telegram — я задам правильные вопросы о вашем бизнесе, помогу сформулировать задачу, предложу архитектуру и соберу понятное ТЗ.</p>
+                    <summary data-i18n="faq_3_q">Что делать, если у меня пока нет готового ТЗ?</summary>
+                    <p data-i18n="faq_3_a">Это нормально. Напишите мне в Telegram — я задам правильные вопросы о вашем бизнесе, помогу сформулировать задачу, предложу архитектуру и соберу понятное ТЗ.</p>
                 </details>
             </div>
         </div>
@@ -2263,7 +2295,7 @@
     <footer id="contact">
         <div class="container">
             <div class="brand-text" style="font-size: 1.5rem;">TKACHEV<span>.PRO</span></div>
-            <p style="color: var(--text-gray); max-width: 520px; margin: 12px auto 0; font-size: 0.9rem;">
+            <p style="color: var(--text-gray); max-width: 520px; margin: 12px auto 0; font-size: 0.9rem;" data-i18n="ft_desc">
                 Системный анализ, веб-разработка и цифровая айдентика. Напишите в Telegram для быстрого разбора вашей задачи.
             </p>
             <div class="social-links">
@@ -2272,10 +2304,10 @@
                 <a href="mailto:kirill.tkachyov.98@yandex.ru" class="btn-outline">Email</a>
             </div>
             <div class="quick-copy-row">
-                <button type="button" class="copy-contact-btn" data-copy="@Kirill1098">Копировать @Kirill1098</button>
-                <button type="button" class="copy-contact-btn" data-copy="kirill.tkachyov.98@yandex.ru">Копировать Email</button>
+                <button type="button" class="copy-contact-btn" data-copy="@Kirill1098" data-i18n="copy_tg">Копировать @Kirill1098</button>
+                <button type="button" class="copy-contact-btn" data-copy="kirill.tkachyov.98@yandex.ru" data-i18n="copy_mail">Копировать Email</button>
             </div>
-            <div class="copyright">© 2026 TKACHEV.PRO — Кирилл Ткачев. Все права защищены.</div>
+            <div class="copyright" data-i18n="ft_copy">© 2026 TKACHEV.PRO — Кирилл Ткачев. Все права защищены.</div>
         </div>
     </footer>
 
@@ -2295,7 +2327,7 @@
                 <span>Email</span>
             </a>
         </div>
-        <button type="button" class="float-contact-btn" id="floatContactBtn" aria-label="Открыть меню связи" aria-expanded="false">
+        <button type="button" class="float-contact-btn" id="floatContactBtn" aria-label="Quick contact menu" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm4 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm4 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
             </svg>
@@ -2303,6 +2335,399 @@
     </div>
 
     <script>
+        // Переводы RU / EN
+        const i18n = {
+            ru: {
+                page_title: 'TKACHEV.PRO | Системный анализ, Разработка и Дизайн',
+                nav_about: 'Обо мне',
+                nav_pipeline: 'Схема',
+                nav_services: 'Услуги',
+                nav_works: 'Портфолио',
+                nav_workflow: 'Процесс',
+                nav_brief: 'Рассчитать',
+                nav_faq: 'FAQ',
+                header_cta: 'Обсудить задачу',
+                hero_h1_line1: 'Создаю цифровое превосходство',
+                hero_h1_line2: 'от логики до релиза',
+                hero_desc: 'Кирилл Ткачев — системный аналитик и разработчик. В отличие от потоковых студий, я сначала проектирую бизнес-логику, базу данных и архитектуру, а затем оборачиваю её в премиальный интерфейс и чистый код.',
+                hero_btn_works: 'Смотреть проекты',
+                hero_btn_brief: 'Подобрать решение',
+                metric_1: 'Проектирование до кода',
+                metric_2: 'Фиксация сметы в ТЗ',
+                metric_3_val: 'Под ключ',
+                metric_3: 'Аналитика, код и бренд',
+                about_tag: '// 00. ОБ ИНЖЕНЕРЕ',
+                about_title: 'Опыт и ключевые навыки',
+                about_subtitle: 'Практический опыт системного анализа высоконагруженных сценариев, интеграций и разработки цифровых решений.',
+                about_name: 'Кирилл Ткачев',
+                about_p1: 'Провожу полный цикл системного анализа: от сбора и формализации требований с заказчиком, поддержки и подрядчиков до описания API, структур БД, диаграмм и сопровождения релизов.',
+                about_p2: 'На проектах прорабатывал сложные пользовательские сценарии, статусные модели, интеграции через REST API и вебхуки, обработку ошибок/таймаутов, идемпотентность и ретраи, а также ставил задачи командам FE и BE.',
+                skills_g1: '// Анализ, моделирование и процессы',
+                skill_seq: 'Sequence-диаграммы',
+                skill_er: 'ER-модели',
+                skills_g2: '// Интеграции, API, данные и инструменты',
+                skill_db: 'Базы данных',
+                pipe_tag: '// АРХИТЕКТУРА И ПОСТАВКА',
+                pipe_title: 'Как связываются слои продукта',
+                pipe_subtitle: 'Нажмите на любой этап цепочки, чтобы посмотреть, какой артефакт закрывает риски проекта.',
+                pipe_1_title: 'Требования',
+                pipe_1_desc: 'Сценарии, роли, ТЗ и критерии приёмки',
+                pipe_2_title: 'База данных',
+                pipe_2_desc: 'Модель данных, статусы и валидации',
+                pipe_3_title: 'API',
+                pipe_3_desc: 'Контракты, вебхуки, очереди и ретраи',
+                pipe_4_title: 'Фронтенд',
+                pipe_4_desc: 'Адаптивный интерфейс и сценарии клиента',
+                pipe_5_title: 'Деплой',
+                pipe_5_desc: 'Домен, SSL, проверка и передача релиза',
+                pipe_details: {
+                    req: '[01. ТРЕБОВАНИЯ] Фиксирую цели бизнеса, пользовательские сценарии, BPMN/UML и граничные случаи до старта кода — чтобы не переделывать логику на полпути.',
+                    db: '[02. БАЗА ДАННЫХ] Проектирую сущности, связи, статусы и индексы — чтобы данные оставались целостными при росте нагрузки.',
+                    api: '[03. API & ИНТЕГРАЦИИ] Описываю контракты REST API, вебхуки, очереди и обработку ошибок/таймаутов для связки сервисов.',
+                    fe: '[04. ФРОНТЕНД & UI] Собираю понятный интерфейс, формы, калькуляторы и состояния загрузки под десктоп и мобильные экраны.',
+                    deploy: '[05. ДЕПЛОЙ & ЗАПУСК] Выкатываю сборку, настраиваю домен, HTTPS, аналитику и передаю проект в рабочую эксплуатацию.'
+                },
+                srv_tag: '// 01. КОМПЕТЕНЦИИ',
+                srv_title: 'Инженерный подход к задачам',
+                srv_subtitle: 'Закрываю полный цикл создания продукта: от глубокого разбора процессов до упаковки бренда и запуска.',
+                srv_1_h3: 'Системный анализ и ТЗ',
+                srv_1_p: 'Убираю хаос перед разработкой, чтобы вы не переплачивали за переделки и потерянные заявки.',
+                srv_1_l1: 'Моделирование процессов (UML / BPMN)',
+                srv_1_l2: 'Проектирование БД (SQL / NoSQL) и API',
+                srv_1_l3: 'Исчерпывающее техническое задание',
+                srv_1_f1: 'Срок: от 2–4 дней',
+                srv_1_f2: 'Фикс. ТЗ',
+                srv_2_h3: 'Сайты и веб-платформы',
+                srv_2_p: 'Быстрые, адаптивные сайты, калькуляторы и сервисы, заточенные под конверсию в клиентов.',
+                srv_2_l1: 'Лендинги, каталоги и e-commerce',
+                srv_2_l2: 'Интерактивные калькуляторы и формы',
+                srv_2_l3: 'SEO-база и интеграция ИИ-ассистентов',
+                srv_2_f1: 'Срок: от 1–3 недель',
+                srv_2_f2: 'Чистый код',
+                srv_3_h3: 'Брендинг и айдентика',
+                srv_3_p: 'Визуальная упаковка, которая формирует доверие и дорогой образ с первых секунд.',
+                srv_3_l1: 'Разработка логотипов и фирменного знака',
+                srv_3_l2: 'Дизайн премиальных визиток и носителей',
+                srv_3_l3: 'Единая дизайн-система для бизнеса',
+                srv_3_f1: 'Срок: от 3–7 дней',
+                srv_3_f2: 'Исходники',
+                works_tag: '// 02. ПОРТФОЛИО',
+                works_title: 'Избранные проекты',
+                works_subtitle: 'Реальные кейсы в веб-разработке, корпоративной айдентике и печатном дизайне. Нажмите «Смотреть кейс» для разбора.',
+                flt_all: 'Все проекты (9)',
+                flt_web: 'Web-разработка',
+                flt_cards: 'Дизайн визиток',
+                flt_logos: 'Логотипы и айдентика',
+                btn_case: 'Смотреть кейс',
+                btn_site: 'Смотреть сайт',
+                btn_app: 'Открыть приложение',
+                btn_order_card: 'Заказать дизайн',
+                btn_logo: 'Обсудить логотип',
+                tag_catalog: 'Каталог',
+                tag_resp: 'Адаптив',
+                tag_booking: 'Бронирование',
+                tag_design: 'Дизайн',
+                tag_programs: 'Программы',
+                tag_progress: 'Прогресс',
+                tag_print: 'Полиграфия',
+                tag_premium: 'Премиум',
+                tag_identity: 'Айдентика',
+                tag_print_short: 'Печать',
+                tag_logo: 'Логотип',
+                tag_mascot: 'Персонаж',
+                tag_pack: 'Упаковка',
+                tag_geom: 'Геометрия',
+                tag_brandbook: 'Брендбук',
+                zrr_task_lbl: '// Задача',
+                zrr_sol_lbl: '// Решение',
+                zrr_res_lbl: '// Результат',
+                modal_tg: 'Написать в Telegram',
+                cases: {
+                    avm_web: { title: 'AVM Systems', desc: 'Сайт и система приёма заявок для компании натяжных потолков. Премиальный тёмный UI, адаптив и базовая SEO-оптимизация.', cta: 'Смотреть сайт', task: 'Запустить сайт для компании натяжных потолков с быстрой отправкой заявок и базовым SEO.', solution: 'Собрал адаптивный тёмный интерфейс, структурировал сценарии заявок и подготовил SEO-основу.', result: 'Готовый продающий сайт с понятной навигацией и быстрым выходом в контакт с клиентом.' },
+                    azov_bee: { title: 'Azov Bee II', desc: 'Платформа для реализации натурального мёда собственной пасеки. Удобная витрина товаров и быстрый заказ.', cta: 'Смотреть сайт', task: 'Удобно представить продукцию пасеки и упростить оформление заказа покупателями.', solution: 'Спроектировал каталог с акцентом на натуральность и быстрый путь от выбора товара до заявки.', result: 'Аккуратная витрина с адаптивной сеткой под любые экраны и прозрачной подачей ассортимента.' },
+                    almiri_web: { title: 'ALMIRI', desc: 'Платформа для бронирования премиального отдыха у Азовского моря. Атмосферная подача и фокус на заявки.', cta: 'Смотреть сайт', task: 'Передать атмосферу отдыха у моря и направить гостей к бронированию.', solution: 'Создал атмосферный лендинг с чёткой иерархией блоков и точками захвата заявок.', result: 'Цельная презентация объекта отдыха, работающая на доверие и прямые обращения.' },
+                    fit_plus: { title: 'Фит+', desc: 'Веб- и мобильное фитнес-приложение со структурированными программами тренировок, планами питания и отслеживанием прогресса.', cta: 'Открыть приложение', task: 'Объединить тренировки, планы питания и трекинг прогресса в удобном веб-приложении.', solution: 'Продумал структуру программ, логику отслеживания результатов и адаптивный интерфейс.', result: 'Рабочее веб-приложение с готовыми сценариями занятий и контроля прогресса.' },
+                    avm_card: { title: 'AVM Premium Card', desc: 'Статусный дизайн визитных карточек на глубоком тёмном фоне с акцентом под золотое тиснение.', cta: 'Заказать в Telegram', task: 'Создать статусную визитку, подчёркивающую премиальный уровень компании.', solution: 'Разработал строгую композицию на тёмном фоне с контрастными золотыми акцентами под печать/тиснение.', result: 'Запоминающийся носитель бренда для личных встреч и переговоров.' },
+                    bee_card: { title: 'Bee Shop Card', desc: 'Тёплый, органический дизайн визиток для магазина натурального мёда с акцентом на доверие и натуральность.', cta: 'Заказать в Telegram', task: 'Оформить визитку для магазина мёда в тёплой и естественной подаче.', solution: 'Подобрал природную палитру, аккуратную типографику и читаемую структуру контактов.', result: 'Готовый макет визитки, поддерживающий образ натурального продукта.' },
+                    almiri_logo: { title: 'Almiri Identity', desc: 'Логотип и визуальная айдентика для гостиничного бизнеса в эстетике морского премиума.', cta: 'Обсудить в Telegram', task: 'Сформировать узнаваемый знак и визуальный стиль для курортного проекта.', solution: 'Разработал лаконичную айдентику с морским характером и аккуратной геометрией.', result: 'Единый визуальный стиль, который легко масштабируется на сайт и носители.' },
+                    bee_logo: { title: 'Пчелиная Лавка', desc: 'Иллюстративный фирменный знак с уникальным персонажем для бренда продуктов пчеловодства.', cta: 'Обсудить в Telegram', task: 'Создать дружелюбный и запоминающийся логотип-персонаж для бренда мёда.', solution: 'Отрисовал характерный символ с читаемыми формами, который хорошо смотрится в мелком масштабе.', result: 'Уникальный фирменный знак для упаковки, соцсетей и рекламных материалов.' },
+                    avm_logo: { title: 'AVM Branding', desc: 'Строгий технический стиль, геометрия и чистота линий для инженерно-строительной компании.', cta: 'Обсудить в Telegram', task: 'Сделать строгий инженерный логотип без лишних декоративных элементов.', solution: 'Построил знак на чёткой геометрии и сбалансированных пропорциях.', result: 'Чистый технический логотип, подчёркивающий надёжность и точность.' }
+                },
+                wf_tag: '// 03. ПРОЦЕСС',
+                wf_title: 'Как я работаю',
+                wf_subtitle: 'Прозрачный инженерный пайплайн без хаоса, срывов и «сюрпризов» в бюджете.',
+                st_1_t: '1–3 дня',
+                st_1_h4: 'Аналитика и ТЗ',
+                st_1_p: 'Разбираю задачи бизнеса, целевую аудиторию и сценарии. Фиксирую объём работ и итоговую смету.',
+                st_2_t: '3–7 дней',
+                st_2_h4: 'Архитектура и дизайн',
+                st_2_p: 'Проектирую структуру страниц, логику взаимодействия и визуальную концепцию в эстетике бренда.',
+                st_3_t: '5–15 дней',
+                st_3_h4: 'Разработка',
+                st_3_p: 'Чистая адаптивная вёрстка, анимации, подключение форм заявок, калькуляторов и ИИ-ассистентов.',
+                st_4_t: '1–3 дня',
+                st_4_h4: 'Тест и запуск',
+                st_4_p: 'Проверяю скорость и работу на всех устройствах, подключаю домен, аналитику и передаю проект.',
+                br_tag: '// 04. БЫСТРЫЙ СТАРТ',
+                br_title: 'Соберите задачу за 15 секунд',
+                br_subtitle: 'Отметьте нужные направления — система сформирует готовое сообщение для Telegram, чтобы мы сразу перешли к делу.',
+                srv_web: 'Разработка сайта под ключ',
+                srv_sa: 'Системный анализ и ТЗ',
+                srv_brand: 'Логотип и айдентика',
+                srv_ai: 'Интеграция ИИ / автоматизация',
+                srv_redesign: 'Редизайн текущего сайта',
+                br_time_lbl: 'Срочность запуска:',
+                t_soon: 'В ближайшие дни',
+                t_month: 'В течение месяца',
+                t_budget: 'Пока оцениваю бюджет',
+                br_default_srv: 'Консультация по проекту',
+                br_default_time: 'Не указан',
+                br_msg: (services, time) => `Здравствуйте, Кирилл! Интересует: ${services}. Срок запуска: ${time}. Хочу обсудить задачу и оценку.`,
+                br_send: 'Отправить в Telegram',
+                br_copy: 'Скопировать текст',
+                copied: 'Скопировано!',
+                faq_tag: '// 05. ДОВЕРИЕ И ОТВЕТЫ',
+                faq_title: 'Отзывы и частые вопросы',
+                rev_1_p: '«Работа выполнена на высшем уровне. Внимание к деталям, структура и премиальный стиль — это именно то, что мы искали для запуска.»',
+                rev_1_a: '— Заказчик #1 // Web & Identity',
+                rev_2_p: '«Профессиональный системный подход к разработке логотипа и упаковки. Всё чётко по срокам, результат превзошёл ожидания.»',
+                rev_2_a: '— Заказчик #2 // Брендинг',
+                faq_1_q: 'Зачем нужен системный анализ, если мне нужен просто сайт?',
+                faq_1_a: 'Сайт без продуманной структуры, логики заявок и сценариев пользователя превращается в красивую картинку без продаж. Предварительная аналитика экономит бюджет и избавляет от дорогих переделок на этапе разработки.',
+                faq_2_q: 'Как устроена оплата и фиксация стоимости?',
+                faq_2_a: 'После обсуждения и утверждения ТЗ цена фиксируется. Стандартный порядок: 50% предоплата перед стартом проектирования и разработки, 50% — после демонстрации готового проекта перед передачей файлов и доступов.',
+                faq_3_q: 'Что делать, если у меня пока нет готового ТЗ?',
+                faq_3_a: 'Это нормально. Напишите мне в Telegram — я задам правильные вопросы о вашем бизнесе, помогу сформулировать задачу, предложу архитектуру и соберу понятное ТЗ.',
+                ft_desc: 'Системный анализ, веб-разработка и цифровая айдентика. Напишите в Telegram для быстрого разбора вашей задачи.',
+                copy_tg: 'Копировать @Kirill1098',
+                copy_mail: 'Копировать Email',
+                copied_val: (v) => `Скопировано: ${v}`,
+                ft_copy: '© 2026 TKACHEV.PRO — Кирилл Ткачев. Все права защищены.'
+            },
+            en: {
+                page_title: 'TKACHEV.PRO | Systems Analysis, Development & Design',
+                nav_about: 'About',
+                nav_pipeline: 'Pipeline',
+                nav_services: 'Services',
+                nav_works: 'Portfolio',
+                nav_workflow: 'Process',
+                nav_brief: 'Estimate',
+                nav_faq: 'FAQ',
+                header_cta: 'Discuss project',
+                hero_h1_line1: 'Building digital excellence',
+                hero_h1_line2: 'from logic to release',
+                hero_desc: 'Kirill Tkachev — systems analyst and developer. Unlike high-volume agencies, I design business logic, database structure, and architecture first, then wrap them in clean code and refined UI.',
+                hero_btn_works: 'View projects',
+                hero_btn_brief: 'Build a brief',
+                metric_1: 'Architecture before code',
+                metric_2: 'Scope & budget in spec',
+                metric_3_val: 'End-to-end',
+                metric_3: 'Analysis, code & brand',
+                about_tag: '// 00. ABOUT THE ENGINEER',
+                about_title: 'Experience & core skills',
+                about_subtitle: 'Hands-on systems analysis experience across high-load flows, integrations, and digital product delivery.',
+                about_name: 'Kirill Tkachev',
+                about_p1: 'I run the full systems analysis cycle: gathering and formalizing requirements with stakeholders, support, and vendors, specifying APIs, DB schemas, and diagrams, and supporting releases.',
+                about_p2: 'In production projects, I designed complex user flows, state machines, REST API and webhook integrations, error/timeout handling, idempotency and retries, and wrote specs for FE and BE teams.',
+                skills_g1: '// Analysis, modeling & delivery',
+                skill_seq: 'Sequence diagrams',
+                skill_er: 'ER models',
+                skills_g2: '// Integrations, APIs, data & tools',
+                skill_db: 'Databases',
+                pipe_tag: '// ARCHITECTURE & DELIVERY',
+                pipe_title: 'How product layers connect',
+                pipe_subtitle: 'Click any stage in the chain to see how each artifact reduces project risk.',
+                pipe_1_title: 'Requirements',
+                pipe_1_desc: 'Flows, roles, specs & acceptance criteria',
+                pipe_2_title: 'Database',
+                pipe_2_desc: 'Data model, statuses & validations',
+                pipe_3_title: 'API',
+                pipe_3_desc: 'Contracts, webhooks, queues & retries',
+                pipe_4_title: 'Frontend',
+                pipe_4_desc: 'Responsive UI & client user journeys',
+                pipe_5_title: 'Deploy',
+                pipe_5_desc: 'Domain, SSL, QA & production release',
+                pipe_details: {
+                    req: '[01. REQUIREMENTS] I capture business goals, user journeys, BPMN/UML flows, and edge cases before coding — avoiding costly rewrites mid-project.',
+                    db: '[02. DATABASE] I design entities, relations, status models, and indexes so data stays consistent as load grows.',
+                    api: '[03. API & INTEGRATIONS] I specify REST API contracts, webhooks, queues, and timeout/error handling across services.',
+                    fe: '[04. FRONTEND & UI] I build clear interfaces, forms, calculators, and loading states across desktop and mobile screens.',
+                    deploy: '[05. DEPLOY & RELEASE] I ship the build, configure domain, HTTPS, and analytics, and hand over a live product.'
+                },
+                srv_tag: '// 01. CAPABILITIES',
+                srv_title: 'Engineering approach to tasks',
+                srv_subtitle: 'End-to-end delivery from process discovery to brand identity and production launch.',
+                srv_1_h3: 'Systems analysis & specs',
+                srv_1_p: 'Eliminating ambiguity before development so you do not overpay for reworks or missed leads.',
+                srv_1_l1: 'Process modeling (UML / BPMN)',
+                srv_1_l2: 'Database (SQL / NoSQL) & API design',
+                srv_1_l3: 'Detailed technical specification',
+                srv_1_f1: 'Timeline: 2–4 days',
+                srv_1_f2: 'Fixed spec',
+                srv_2_h3: 'Websites & web platforms',
+                srv_2_p: 'Fast, responsive websites, calculators, and web apps built for conversion.',
+                srv_2_l1: 'Landing pages, catalogs & e-commerce',
+                srv_2_l2: 'Interactive calculators & lead forms',
+                srv_2_l3: 'SEO foundation & AI assistant integrations',
+                srv_2_f1: 'Timeline: 1–3 weeks',
+                srv_2_f2: 'Clean code',
+                srv_3_h3: 'Brand identity',
+                srv_3_p: 'Visual packaging that builds trust and a strong brand impression from the first seconds.',
+                srv_3_l1: 'Logos & brand marks',
+                srv_3_l2: 'Business cards & print collateral',
+                srv_3_l3: 'Cohesive visual system for business',
+                srv_3_f1: 'Timeline: 3–7 days',
+                srv_3_f2: 'Source files',
+                works_tag: '// 02. PORTFOLIO',
+                works_title: 'Selected projects',
+                works_subtitle: 'Real cases in web development, brand identity, and print design. Click “View case” for details.',
+                flt_all: 'All projects (9)',
+                flt_web: 'Web development',
+                flt_cards: 'Business cards',
+                flt_logos: 'Logos & identity',
+                btn_case: 'View case',
+                btn_site: 'Visit site',
+                btn_app: 'Open app',
+                btn_order_card: 'Order design',
+                btn_logo: 'Discuss logo',
+                tag_catalog: 'Catalog',
+                tag_resp: 'Responsive',
+                tag_booking: 'Booking',
+                tag_design: 'Design',
+                tag_programs: 'Programs',
+                tag_progress: 'Progress',
+                tag_print: 'Print',
+                tag_premium: 'Premium',
+                tag_identity: 'Identity',
+                tag_print_short: 'Print',
+                tag_logo: 'Logo',
+                tag_mascot: 'Mascot',
+                tag_pack: 'Packaging',
+                tag_geom: 'Geometry',
+                tag_brandbook: 'Brandbook',
+                zrr_task_lbl: '// Task',
+                zrr_sol_lbl: '// Solution',
+                zrr_res_lbl: '// Result',
+                modal_tg: 'Message on Telegram',
+                cases: {
+                    avm_web: { title: 'AVM Systems', desc: 'Website and lead intake system for a stretch ceiling company. Dark UI, responsive layout, and baseline SEO.', cta: 'Visit site', task: 'Launch a website for a stretch ceiling company with fast lead capture and baseline SEO.', solution: 'Built a responsive dark UI, structured inquiry flows, and prepared foundational SEO.', result: 'A ready-to-use site with clear navigation and direct lead conversion.' },
+                    azov_bee: { title: 'Azov Bee II', desc: 'Platform for selling raw honey from a private apiary with a clear product catalog and quick ordering.', cta: 'Visit site', task: 'Present apiary products clearly and simplify customer ordering.', solution: 'Designed a catalog focused on natural quality and a short path from item selection to order.', result: 'Clean responsive storefront with clear product presentation.' },
+                    almiri_web: { title: 'ALMIRI', desc: 'Booking platform for seaside stays by the Sea of Azov with atmospheric visuals and lead focus.', cta: 'Visit site', task: 'Convey a seaside stay atmosphere and guide visitors toward booking.', solution: 'Created a focused landing page with clear visual hierarchy and inquiry touchpoints.', result: 'Cohesive property presentation driving trust and direct inquiries.' },
+                    fit_plus: { title: 'Fit+', desc: 'Web and mobile fitness app with structured workout plans, nutrition guides, and progress tracking.', cta: 'Open app', task: 'Combine workouts, meal plans, and progress tracking in a single web app.', solution: 'Structured workout programs, progress tracking logic, and a responsive interface.', result: 'Working web application with ready training flows and progress tracking.' },
+                    avm_card: { title: 'AVM Premium Card', desc: 'Executive business card design on a deep dark background styled for gold foil stamping.', cta: 'Order on Telegram', task: 'Create a prestige business card reflecting a high-end company profile.', solution: 'Crafted a crisp dark layout with gold accents tailored for print and foil stamping.', result: 'Memorable print card for meetings and negotiations.' },
+                    bee_card: { title: 'Bee Shop Card', desc: 'Warm, organic business card design for a natural honey shop focused on trust and authenticity.', cta: 'Order on Telegram', task: 'Design a business card for a honey shop in a warm, natural aesthetic.', solution: 'Selected an earthy palette, clean typography, and legible contact hierarchy.', result: 'Print-ready card matching the natural product positioning.' },
+                    almiri_logo: { title: 'Almiri Identity', desc: 'Logo and visual identity for a hospitality business in a coastal premium aesthetic.', cta: 'Discuss on Telegram', task: 'Build a recognizable mark and visual style for a coastal hospitality project.', solution: 'Developed a clean identity with coastal cues and balanced geometry.', result: 'Unified visual system ready to scale across web and print.' },
+                    bee_logo: { title: 'Bee Shop Mascot', desc: 'Illustrative brand mark featuring a custom mascot character for a beekeeping product line.', cta: 'Discuss on Telegram', task: 'Create a friendly, memorable mascot logo for a honey brand.', solution: 'Illustrated a distinct character mark with clear shapes that hold up at small sizes.', result: 'Custom brand mark for packaging, social channels, and promo materials.' },
+                    avm_logo: { title: 'AVM Branding', desc: 'Strict technical style, geometry, and clean lines for an engineering and construction company.', cta: 'Discuss on Telegram', task: 'Design a crisp engineering logo without unnecessary ornament.', solution: 'Built the mark around clean geometry and balanced proportions.', result: 'Sharp technical mark emphasizing reliability and precision.' }
+                },
+                wf_tag: '// 03. PROCESS',
+                wf_title: 'How I work',
+                wf_subtitle: 'Transparent engineering pipeline with no chaos, missed expectations, or budget surprises.',
+                st_1_t: '1–3 days',
+                st_1_h4: 'Analysis & spec',
+                st_1_p: 'I break down business goals, audience, and user flows, then lock scope and estimate in a spec.',
+                st_2_t: '3–7 days',
+                st_2_h4: 'Architecture & UI',
+                st_2_p: 'I design page structure, interaction logic, and visual direction aligned with your brand.',
+                st_3_t: '5–15 days',
+                st_3_h4: 'Development',
+                st_3_p: 'Clean responsive code, smooth motion, lead forms, calculators, and AI integrations.',
+                st_4_t: '1–3 days',
+                st_4_h4: 'QA & launch',
+                st_4_p: 'I test speed and devices, connect domain and analytics, and deliver the finished build.',
+                br_tag: '// 04. QUICK START',
+                br_title: 'Build your brief in 15 seconds',
+                br_subtitle: 'Select the areas you need — a ready-to-send Telegram message will be generated automatically.',
+                srv_web: 'Turnkey website',
+                srv_sa: 'Systems analysis / spec',
+                srv_brand: 'Logo / business cards',
+                srv_ai: 'AI & automation',
+                srv_redesign: 'Website redesign',
+                br_time_lbl: 'Launch timeline:',
+                t_soon: 'Within days',
+                t_month: 'Within a month',
+                t_budget: 'Estimating budget',
+                br_default_srv: 'Project consultation',
+                br_default_time: 'Not specified',
+                br_msg: (services, time) => `Hi Kirill! Interested in: ${services}. Timeline: ${time}. Let's discuss scope and estimate.`,
+                br_send: 'Send via Telegram',
+                br_copy: 'Copy text',
+                copied: 'Copied!',
+                faq_tag: '// 05. TRUST & FAQ',
+                faq_title: 'Reviews & FAQ',
+                rev_1_p: '“Great execution end to end. Attention to detail, structure, and clean styling were exactly what we needed for launch.”',
+                rev_1_a: '— Client #1 // Web & Identity',
+                rev_2_p: '“Systematic approach to logo and packaging design. Delivered on schedule and exceeded expectations.”',
+                rev_2_a: '— Client #2 // Branding',
+                faq_1_q: 'Why do systems analysis if I just need a website?',
+                faq_1_a: 'A site without clear structure, lead logic, and user flows stays a static brochure instead of driving inquiries. Upfront analysis saves budget and prevents costly rewrites during development.',
+                faq_2_q: 'How do payment and fixed pricing work?',
+                faq_2_a: 'Once the spec is agreed, pricing is locked. Standard split: 50% upfront before design and development, 50% after demo of the completed project before handover.',
+                faq_3_q: 'What if I do not have a ready specification yet?',
+                faq_3_a: 'That is completely fine. Message me on Telegram — I will ask the right questions about your business, structure the task, and prepare a clear spec.',
+                ft_desc: 'Systems analysis, web development, and digital identity. Message me on Telegram for a quick task review.',
+                copy_tg: 'Copy @Kirill1098',
+                copy_mail: 'Copy Email',
+                copied_val: (v) => `Copied: ${v}`,
+                ft_copy: '© 2026 TKACHEV.PRO — Kirill Tkachev. All rights reserved.'
+            }
+        };
+
+        let currentLang = 'ru';
+        let activePipelineStep = 'req';
+        let activeCaseKey = null;
+
+        function t(key) {
+            return i18n[currentLang]?.[key] ?? i18n.ru[key] ?? '';
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang === 'en' ? 'en' : 'ru';
+            document.documentElement.lang = currentLang;
+            document.title = t('page_title');
+
+            const langBtn = document.getElementById('langToggle');
+            if (langBtn) {
+                langBtn.textContent = currentLang === 'ru' ? 'EN' : 'RU';
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = t(key);
+                if (typeof val === 'string' && val) {
+                    el.textContent = val;
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-inline]').forEach(el => {
+                const key = el.getAttribute('data-i18n-inline');
+                const val = t(key);
+                if (typeof val === 'string' && val) {
+                    el.textContent = val;
+                }
+            });
+
+            document.querySelectorAll('#briefServices .chip-btn, #briefTimeline .chip-btn').forEach(btn => {
+                const key = btn.dataset.key;
+                if (key) btn.textContent = t(key);
+            });
+
+            const inspector = document.getElementById('pipelineInspector');
+            if (inspector) {
+                inspector.textContent = i18n[currentLang].pipe_details[activePipelineStep] || '';
+            }
+
+            if (activeCaseKey) {
+                fillCaseModal(activeCaseKey);
+            }
+
+            updateBrief();
+
+            try {
+                localStorage.setItem('tkachev_lang', currentLang);
+            } catch (e) {}
+        }
+
         // 1. Живой фон с летающими фрагментами кода и реакцией на скролл/курсор
         const canvas = document.getElementById('code-canvas');
         const ctx = canvas.getContext('2d');
@@ -2471,7 +2896,8 @@
                 node.addEventListener('click', () => {
                     pipelineNodes.forEach(n => n.classList.remove('active'));
                     node.classList.add('active');
-                    pipelineInspector.textContent = node.dataset.detail || '';
+                    activePipelineStep = node.dataset.step || 'req';
+                    pipelineInspector.textContent = i18n[currentLang].pipe_details[activePipelineStep] || '';
                 });
             });
         }
@@ -2525,18 +2951,29 @@
         const caseModalPrimaryLink = document.getElementById('caseModalPrimaryLink');
         const caseModalClose = document.getElementById('caseModalClose');
 
+        function fillCaseModal(caseKey) {
+            const card = document.querySelector(`.project-card[data-case-key="${caseKey}"]`);
+            if (!card) return;
+            const imgEl = card.querySelector('.project-thumb img');
+            const caseData = i18n[currentLang]?.cases?.[caseKey] || i18n.ru.cases[caseKey];
+            if (!caseData) return;
+
+            caseModalImg.src = imgEl ? imgEl.getAttribute('src') : '';
+            caseModalImg.alt = caseData.title;
+            caseModalTitle.textContent = caseData.title;
+            caseModalDesc.textContent = caseData.desc;
+            caseModalTask.textContent = caseData.task;
+            caseModalSolution.textContent = caseData.solution;
+            caseModalResult.textContent = caseData.result;
+            caseModalPrimaryLink.href = card.dataset.url || 'https://t.me/Kirill1098';
+            caseModalPrimaryLink.textContent = caseData.cta;
+        }
+
         function openCaseFromCard(card) {
-            const thumb = card.querySelector('.project-thumb');
-            if (!thumb) return;
-            caseModalImg.src = thumb.dataset.modalImg || '';
-            caseModalImg.alt = thumb.dataset.modalTitle || '';
-            caseModalTitle.textContent = thumb.dataset.modalTitle || '';
-            caseModalDesc.textContent = thumb.dataset.modalDesc || '';
-            caseModalTask.textContent = card.dataset.task || 'Проработка пользовательского сценария и структуры.';
-            caseModalSolution.textContent = card.dataset.solution || 'Проектирование интерфейса и логики взаимодействия.';
-            caseModalResult.textContent = card.dataset.result || 'Готовый к запуску и эксплуатации результат.';
-            caseModalPrimaryLink.href = thumb.dataset.modalUrl || 'https://t.me/Kirill1098';
-            caseModalPrimaryLink.textContent = thumb.dataset.modalCta || 'Открыть';
+            const key = card.dataset.caseKey;
+            if (!key) return;
+            activeCaseKey = key;
+            fillCaseModal(key);
             caseModal.classList.add('open');
             caseModal.setAttribute('aria-hidden', 'false');
         }
@@ -2558,6 +2995,7 @@
         function closeCaseModal() {
             caseModal.classList.remove('open');
             caseModal.setAttribute('aria-hidden', 'true');
+            activeCaseKey = null;
         }
 
         caseModalClose.addEventListener('click', closeCaseModal);
@@ -2598,16 +3036,17 @@
         function updateBrief() {
             const selectedServices = Array.from(serviceChips)
                 .filter(c => c.classList.contains('selected'))
-                .map(c => c.dataset.val);
+                .map(c => t(c.dataset.key));
 
-            const selectedTime = Array.from(timelineChips)
-                .find(c => c.classList.contains('selected'))?.dataset.val || 'Не указан';
+            const selectedTimeKey = Array.from(timelineChips)
+                .find(c => c.classList.contains('selected'))?.dataset.key;
 
-            const servicesText = selectedServices.length ? selectedServices.join(', ') : 'Консультация по проекту';
-            const message = `Здравствуйте, Кирилл! Интересует: ${servicesText}. Срок запуска: ${selectedTime}. Хочу обсудить задачу и оценку.`;
+            const servicesText = selectedServices.length ? selectedServices.join(', ') : t('br_default_srv');
+            const timeText = selectedTimeKey ? t(selectedTimeKey) : t('br_default_time');
+            const message = i18n[currentLang].br_msg(servicesText, timeText);
 
-            previewEl.textContent = message;
-            sendBtn.href = `https://t.me/Kirill1098?text=${encodeURIComponent(message)}`;
+            if (previewEl) previewEl.textContent = message;
+            if (sendBtn) sendBtn.href = `https://t.me/Kirill1098?text=${encodeURIComponent(message)}`;
         }
 
         serviceChips.forEach(chip => {
@@ -2628,42 +3067,35 @@
         if (copyBriefBtn && previewEl) {
             copyBriefBtn.addEventListener('click', () => {
                 copyTextToClipboard(previewEl.textContent.trim(), () => {
-                    const prevLabel = copyBriefBtn.textContent;
-                    copyBriefBtn.textContent = 'Скопировано!';
+                    copyBriefBtn.textContent = t('copied');
                     setTimeout(() => {
-                        copyBriefBtn.textContent = prevLabel;
+                        copyBriefBtn.textContent = t('br_copy');
                     }, 1600);
                 });
             });
         }
-
-        updateBrief();
 
         // 9. Быстрое копирование контактов в футере
         document.querySelectorAll('.copy-contact-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const value = btn.dataset.copy || '';
                 if (!value) return;
+                const key = btn.getAttribute('data-i18n');
                 copyTextToClipboard(value, () => {
-                    const prev = btn.textContent;
-                    btn.textContent = 'Скопировано: ' + value;
+                    btn.textContent = i18n[currentLang].copied_val(value);
                     setTimeout(() => {
-                        btn.textContent = prev;
+                        if (key) btn.textContent = t(key);
                     }, 1600);
                 });
             });
         });
 
-        // 10. Ползунок смены темы (тёмная / светлая) в шапке
+        // 10. Переключатель темы в стиле референса (без боковых подписей)
         const themeToggle = document.getElementById('themeToggle');
-        const labelDark = document.getElementById('labelDark');
-        const labelLight = document.getElementById('labelLight');
 
         function applyTheme(isLight) {
             document.body.classList.toggle('light-theme', isLight);
             if (themeToggle) themeToggle.checked = isLight;
-            if (labelDark) labelDark.classList.toggle('active', !isLight);
-            if (labelLight) labelLight.classList.toggle('active', isLight);
             try {
                 localStorage.setItem('tkachev_theme', isLight ? 'light' : 'dark');
             } catch (e) {}
@@ -2681,7 +3113,21 @@
             });
         }
 
-        // 11. Плавающая кнопка быстрой связи в правом нижнем углу
+        // 11. Переключатель языка RU / EN
+        const langToggle = document.getElementById('langToggle');
+        let savedLang = 'ru';
+        try {
+            savedLang = localStorage.getItem('tkachev_lang') || 'ru';
+        } catch (e) {}
+        applyLanguage(savedLang);
+
+        if (langToggle) {
+            langToggle.addEventListener('click', () => {
+                applyLanguage(currentLang === 'ru' ? 'en' : 'ru');
+            });
+        }
+
+        // 12. Плавающая кнопка быстрой связи в правом нижнем углу
         const floatWidget = document.getElementById('floatContactWidget');
         const floatBtn = document.getElementById('floatContactBtn');
 
