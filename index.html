@@ -966,15 +966,15 @@
         .project-actions {
             margin-top: auto;
             display: flex;
-            flex-wrap: wrap;
             gap: 8px;
         }
 
         .project-actions .btn-outline,
         .project-actions .btn-gold {
-            flex: 1 1 auto;
-            padding: 9px 12px;
-            font-size: 0.72rem;
+            flex: 1 1 0;
+            padding: 10px 10px;
+            font-size: 0.7rem;
+            letter-spacing: 0.6px;
         }
 
         /* Модальное окно просмотра кейса */
@@ -982,12 +982,12 @@
             position: fixed;
             inset: 0;
             z-index: 3000;
-            background: rgba(5, 5, 7, 0.86);
+            background: rgba(5, 5, 7, 0.88);
             backdrop-filter: blur(10px);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 24px;
         }
 
         .case-modal.open {
@@ -1007,23 +1007,42 @@
             box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
         }
 
+        .case-modal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
         .case-modal-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #fff;
-            font-size: 1.2rem;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--gold-border);
+            color: var(--gold-bright);
+            font-family: var(--mono);
+            font-size: 1.45rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .case-modal-close:hover {
+            background: var(--gold);
+            color: #080808;
+            border-color: var(--gold);
+            transform: scale(1.05);
         }
 
         .case-modal-img {
             width: 100%;
-            max-height: 400px;
+            max-height: 390px;
             object-fit: contain;
             background: #09090b;
             border-radius: 10px;
@@ -1035,13 +1054,13 @@
             font-family: var(--display);
             font-size: 1.4rem;
             color: var(--gold);
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .case-modal-desc {
             color: var(--text-gray);
             font-size: 0.94rem;
-            margin-bottom: 18px;
+            margin-bottom: 0;
         }
 
         .case-zrr-grid {
@@ -1434,6 +1453,11 @@
             color: #141418;
         }
 
+        body.light-theme .lang-switch-btn {
+            background: rgba(20, 20, 24, 0.04);
+            color: #7c5903;
+        }
+
         body.light-theme .status-pill {
             background: rgba(184, 140, 20, 0.12);
             border-color: rgba(184, 140, 20, 0.42);
@@ -1520,6 +1544,12 @@
 
         body.light-theme .case-modal-card {
             background: #ffffff;
+            color: #141418;
+        }
+
+        body.light-theme .case-modal-close {
+            background: rgba(20, 20, 24, 0.05);
+            border-color: rgba(184, 140, 20, 0.45);
             color: #141418;
         }
 
@@ -1641,8 +1671,9 @@
             }
             .brief-box,
             .about-card,
-            .pipeline-card {
-                padding: 24px 18px;
+            .pipeline-card,
+            .case-modal-card {
+                padding: 22px 16px;
             }
             .hero-metrics {
                 grid-template-columns: 1fr;
@@ -1659,9 +1690,13 @@
             .theme-switch input:checked + .theme-slider .theme-thumb {
                 transform: translateX(24px);
             }
-            .header-right .btn-outline {
-                padding: 9px 12px;
+            .lang-switch-btn {
+                padding: 7px 10px;
                 font-size: 0.7rem;
+            }
+            .header-right .btn-outline {
+                padding: 8px 11px;
+                font-size: 0.68rem;
             }
             .float-contact-widget {
                 right: 16px;
@@ -2138,10 +2173,14 @@
     <!-- Модальное окно просмотра кейса -->
     <div class="case-modal" id="caseModal" aria-hidden="true">
         <div class="case-modal-card">
-            <button type="button" class="case-modal-close" id="caseModalClose" aria-label="Close">&times;</button>
+            <div class="case-modal-top">
+                <div>
+                    <h3 class="case-modal-title" id="caseModalTitle"></h3>
+                    <p class="case-modal-desc" id="caseModalDesc"></p>
+                </div>
+                <button type="button" class="case-modal-close" id="caseModalClose" aria-label="Close">&times;</button>
+            </div>
             <img src="" alt="" class="case-modal-img" id="caseModalImg">
-            <h3 class="case-modal-title" id="caseModalTitle"></h3>
-            <p class="case-modal-desc" id="caseModalDesc"></p>
             <div class="case-zrr-grid">
                 <div class="case-zrr-item">
                     <span class="case-zrr-label" data-i18n="zrr_task_lbl">// Задача</span>
@@ -2224,8 +2263,8 @@
 
                         <div class="brief-options" id="briefServices">
                             <button type="button" class="chip-btn selected" data-key="srv_web">Сайт под ключ</button>
-                            <button type="button" class="chip-btn" data-key="srv_sa">Системный анализ / ТЗ</button>
-                            <button type="button" class="chip-btn" data-key="srv_brand">Логотип / Визитки</button>
+                            <button type="button" class="chip-btn" data-key="srv_sa">Системный анализ и ТЗ</button>
+                            <button type="button" class="chip-btn" data-key="srv_brand">Логотип и айдентика</button>
                             <button type="button" class="chip-btn" data-key="srv_ai">ИИ и автоматизация</button>
                             <button type="button" class="chip-btn" data-key="srv_redesign">Редизайн сайта</button>
                         </div>
@@ -2335,7 +2374,6 @@
     </div>
 
     <script>
-        // Переводы RU / EN
         const i18n = {
             ru: {
                 page_title: 'TKACHEV.PRO | Системный анализ, Разработка и Дизайн',
@@ -2532,7 +2570,7 @@
                 skills_g1: '// Analysis, modeling & delivery',
                 skill_seq: 'Sequence diagrams',
                 skill_er: 'ER models',
-                skills_g2: '// Integrations, APIs, data & tools',
+                skills_g2: '// Integrations, API, data & tools',
                 skill_db: 'Databases',
                 pipe_tag: '// ARCHITECTURE & DELIVERY',
                 pipe_title: 'How product layers connect',
